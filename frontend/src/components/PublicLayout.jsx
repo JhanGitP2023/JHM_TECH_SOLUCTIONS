@@ -1,5 +1,5 @@
 import React from "react";
-import { Outlet } from "react-router-dom";
+import { Outlet, useLocation } from "react-router-dom";
 import Header from "./Header";
 import Footer from "./Footer";
 import ChatbotWidget from "./ChatbotWidget";
@@ -10,6 +10,9 @@ import ChatbotWidget from "./ChatbotWidget";
  * tienen su propio Sidebar y no muestran el Header/Footer generales.
  */
 const PublicLayout = () => {
+    const location = useLocation();
+    const separarWhatsApp = ["/", "/quienes-somos", "/contacto", "/servicios", "/productos"].includes(location.pathname);
+
     return (
         <>
             <Header />
@@ -17,7 +20,7 @@ const PublicLayout = () => {
                 <Outlet />
             </main>
             <Footer />
-            <ChatbotWidget />
+            <ChatbotWidget separarWhatsApp={separarWhatsApp} />
         </>
     );
 };

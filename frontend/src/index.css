@@ -63,4 +63,17 @@
   box-sizing: border-box;
 }
 
+.chatbot-window {
+  max-height: calc(100dvh - 8rem - env(safe-area-inset-bottom));
+}
+
+.chatbot-window-public {
+  max-height: calc(100dvh - 18rem - env(safe-area-inset-bottom));
+}
+
+@media (max-height: 640px) {
+  .chatbot-window-public {
+    max-height: calc(100dvh - 12rem - env(safe-area-inset-bottom));
+  }
+}
 
