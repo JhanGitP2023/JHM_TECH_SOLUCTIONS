@@ -74,12 +74,12 @@ export async function apiFetch(path, { method = "GET", body, auth = true, header
  * (Cloudinary); en desarrollo es relativa. Usar `resolverUrlArchivo` al
  * mostrarla para cubrir ambos casos.
  */
-export async function subirImagen(archivo) {
+export async function subirImagen(archivo, endpoint = "/uploads/imagen") {
     const token = getToken();
     const formData = new FormData();
     formData.append("archivo", archivo);
 
-    const response = await fetch(`${API_URL}/uploads/imagen`, {
+    const response = await fetch(`${API_URL}${endpoint}`, {
         method: "POST",
         headers: token ? { Authorization: `Bearer ${token}` } : {},
         body: formData,

@@ -2,25 +2,25 @@ import React, { useState } from "react";
 import DashboardLayout from "../../components/DashboardLayout";
 import DashboardPanel from "../../components/panels/DashboardPanel";
 import UsuariosPanel from "../../components/panels/UsuariosPanel";
-import EmpleadosPanel from "../../components/panels/EmpleadosPanel";
 import ProductosPanel from "../../components/panels/ProductosPanel";
 import ServiciosPanel from "../../components/panels/ServiciosPanel";
 import VentasPanel from "../../components/panels/VentasPanel";
 import FacturasPanel from "../../components/panels/FacturasPanel";
 import PqrPanel from "../../components/panels/PqrPanel";
 import ReportesPanel from "../../components/panels/ReportesPanel";
+import PerfilPanel from "../../components/panels/PerfilPanel";
 import { useAuth } from "../../context/AuthContext";
 
 const TABS = [
-    { id: "dashboard", label: "📊 Dashboard" },
-    { id: "usuarios", label: "👥 Usuarios" },
-    { id: "empleados", label: "🧑‍💼 Empleados" },
-    { id: "productos", label: "📦 Productos" },
-    { id: "servicios", label: "🛠️ Servicios" },
-    { id: "ventas", label: "💰 Ventas" },
-    { id: "facturacion", label: "🧾 Facturas" },
-    { id: "pqr", label: "📝 PQR" },
-    { id: "reportes", label: "📈 Reportes" },
+    { id: "dashboard", icon: "📊", label: "Dashboard" },
+    { id: "perfil", icon: "👤", label: "Mi perfil" },
+    { id: "usuarios", icon: "👥", label: "Usuarios" },
+    { id: "productos", icon: "📦", label: "Productos" },
+    { id: "servicios", icon: "🛠️", label: "Servicios" },
+    { id: "ventas", icon: "💰", label: "Ventas" },
+    { id: "facturacion", icon: "🧾", label: "Facturas" },
+    { id: "pqr", icon: "📝", label: "PQR" },
+    { id: "reportes", icon: "📈", label: "Reportes" },
 ];
 
 const ENTIDADES_REPORTES_ADMIN = ["usuarios", "empleados", "productos", "servicios", "ventas", "facturas"];
@@ -38,8 +38,8 @@ const AdminDashboard = () => {
             onCambiarTab={setTabActiva}
         >
             {tabActiva === "dashboard" && <DashboardPanel esAdmin />}
+            {tabActiva === "perfil" && <PerfilPanel />}
             {tabActiva === "usuarios" && <UsuariosPanel />}
-            {tabActiva === "empleados" && <EmpleadosPanel />}
             {tabActiva === "productos" && <ProductosPanel puedeEliminar />}
             {tabActiva === "servicios" && <ServiciosPanel puedeEliminar />}
             {tabActiva === "ventas" && <VentasPanel />}

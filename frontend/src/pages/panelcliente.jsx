@@ -2,20 +2,20 @@ import React, { useEffect, useState } from "react";
 import DashboardLayout from "../components/DashboardLayout";
 import FacturasPanel from "../components/panels/FacturasPanel";
 import MisPqr from "../components/panels/MisPqr";
+import PerfilPanel from "../components/panels/PerfilPanel";
 import { useAuth } from "../context/AuthContext";
 import { apiFetch, resolverUrlArchivo } from "../utils/api";
 import { calcularIva, formatearMoneda } from "../utils/iva";
 const TABS = [
-    { id: "perfil", label: "👤 Mi perfil" },
-    { id: "productos", label: "📦 Productos" },
-    { id: "servicios", label: "🛠️ Servicios" },
-    { id: "facturas", label: "🧾 Mis facturas" },
-    { id: "pqr", label: "📝 Mis PQR" },
+    { id: "perfil", icon: "👤", label: "Mi perfil" },
+    { id: "productos", icon: "📦", label: "Productos" },
+    { id: "servicios", icon: "🛠️", label: "Servicios" },
+    { id: "facturas", icon: "🧾", label: "Mis facturas" },
+    { id: "pqr", icon: "📝", label: "Mis PQR" },
 ];
 const PanelCliente = () => {
     const { usuario } = useAuth();
     const [tabActiva, setTabActiva] = useState("perfil");
-    const [perfil, setPerfil] = useState(null);
     const [productos, setProductos] = useState([]);
     const [servicios, setServicios] = useState([]);
     const [resumen, setResumen] = useState({ numCompras: 0, totalGastado: 0, pqrPendientes: 0 });
@@ -25,14 +25,12 @@ const PanelCliente = () => {
         const cargarTodo = async () => {
             try {
                 setCargando(true);
-                const [perfilData, productosData, serviciosData, misVentas, misPqr] = await Promise.all([
-                    apiFetch("/usuarios/me"),
+                const [productosData, serviciosData, misVentas, misPqr] = await Promise.all([
                     apiFetch("/productos/?estado=activo"),
                     apiFetch("/servicios/?estado=activo"),
                     apiFetch("/ventas/"),
                     apiFetch("/pqr/"),
                 ]);
-                setPerfil(perfilData);
                 setProductos(productosData);
                 setServicios(serviciosData);
                 const ventasValidas = misVentas.filter((v) => v.estado !== "anulada");
@@ -66,8 +64,6 @@ const PanelCliente = () => {
 
             {tabActiva === "perfil" && (
                 <div>
-                    <h2 className="mb-6 text-2xl font-extrabold text-gray-900">Mi perfil</h2>
-
                     {!cargando && (
                         <div className="mb-6 grid grid-cols-1 gap-4 sm:grid-cols-3">
                             <div className="rounded-2xl border border-gray-200 bg-white p-5 shadow-sm">
@@ -84,38 +80,7 @@ const PanelCliente = () => {
                             </div>
                         </div>
                     )}
-
-                    {cargando && <p className="text-gray-500">Cargando información...</p>}
-                    {!cargando && perfil && (
-                        <div className="max-w-xl rounded-2xl border border-gray-200 bg-white p-6 shadow-sm">
-                            <dl className="divide-y divide-gray-100 text-sm">
-                                <div className="grid grid-cols-3 gap-2 py-3">
-                                    <dt className="font-bold text-gray-500">Nombre</dt>
-                                    <dd className="col-span-2 text-gray-800">{perfil.nombres} {perfil.apellidos}</dd>
-                                </div>
-                                <div className="grid grid-cols-3 gap-2 py-3">
-                                    <dt className="font-bold text-gray-500">Correo</dt>
-                                    <dd className="col-span-2 text-gray-800">{perfil.email}</dd>
-                                </div>
-                                <div className="grid grid-cols-3 gap-2 py-3">
-                                    <dt className="font-bold text-gray-500">Documento</dt>
-                                    <dd className="col-span-2 text-gray-800">{perfil.tipo_documento} {perfil.numero_documento}</dd>
-                                </div>
-                                <div className="grid grid-cols-3 gap-2 py-3">
-                                    <dt className="font-bold text-gray-500">Teléfono</dt>
-                                    <dd className="col-span-2 text-gray-800">{perfil.telefono || "No registrado"}</dd>
-                                </div>
-                                <div className="grid grid-cols-3 gap-2 py-3">
-                                    <dt className="font-bold text-gray-500">Dirección</dt>
-                                    <dd className="col-span-2 text-gray-800">{perfil.direccion || "No registrada"}</dd>
-                                </div>
-                                <div className="grid grid-cols-3 gap-2 py-3">
-                                    <dt className="font-bold text-gray-500">Rol</dt>
-                                    <dd className="col-span-2 text-gray-800 capitalize">{perfil.rol?.nombre || usuario?.rol}</dd>
-                                </div>
-                            </dl>
-                        </div>
-                    )}
+                    <PerfilPanel />
                 </div>
             )}
             {tabActiva === "productos" && (

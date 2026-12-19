@@ -111,6 +111,7 @@ def forgot_password(
     usuario = db.query(Usuario).filter(func.lower(Usuario.email) == email).first()
     if not usuario or usuario.estado != "activo":
         # No revelamos si el correo existe o no (buena práctica de seguridad).
+        print("[email] Recuperación omitida: cuenta no encontrada o inactiva.")
         return mensaje_generico
 
     # Invalida enlaces anteriores: solo el último correo enviado es válido.
@@ -138,6 +139,7 @@ def forgot_password(
         token,
         RESET_TOKEN_EXPIRE_MINUTES,
     )
+    print("[email] Tarea de recuperación encolada para cuenta activa.")
     return mensaje_generico
 
 

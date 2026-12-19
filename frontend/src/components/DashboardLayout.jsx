@@ -9,6 +9,7 @@ import ChatbotWidget from "./ChatbotWidget";
  */
 const DashboardLayout = ({ titulo, subtitulo, tabs, tabActiva, onCambiarTab, children, mostrarChatbot = false }) => {
     const [sidebarAbierto, setSidebarAbierto] = useState(false);
+    const [sidebarColapsado, setSidebarColapsado] = useState(false);
 
     return (
         <div className="flex min-h-screen bg-gray-50">
@@ -18,9 +19,11 @@ const DashboardLayout = ({ titulo, subtitulo, tabs, tabActiva, onCambiarTab, chi
                 onCambiarTab={onCambiarTab}
                 abierto={sidebarAbierto}
                 onCerrar={() => setSidebarAbierto(false)}
+                colapsado={sidebarColapsado}
+                onToggleColapsar={() => setSidebarColapsado((actual) => !actual)}
             />
 
-            <div className="flex min-h-screen flex-1 flex-col lg:ml-0">
+            <div className={`flex min-h-screen flex-1 flex-col transition-[margin] duration-300 ${sidebarColapsado ? "lg:ml-20" : "lg:ml-72"}`}>
                 {/* BARRA SUPERIOR (solo visible en móvil para abrir el sidebar) */}
                 <header className="sticky top-0 z-30 flex items-center gap-3 border-b border-gray-200 bg-white px-4 py-4 shadow-sm lg:hidden">
                     <button

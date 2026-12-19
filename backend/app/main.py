@@ -41,7 +41,7 @@ app = FastAPI(
 # FRONTEND_URL admite varias URLs separadas por coma (p. ej. producción y
 # un dominio propio). CORS_ORIGIN_REGEX permite además los despliegues de
 # vista previa de Vercel, por ejemplo: https://mi-proyecto-.*\.vercel\.app
-_origenes = {"http://localhost:5173", "http://127.0.0.1:5173"}
+_origenes = {"http://localhost:5173", "https://jhmtechsoluctions-frontend.vercel.app/"}
 for _url in os.getenv("FRONTEND_URL", "").split(","):
     _url = _url.strip().rstrip("/")
     if _url:

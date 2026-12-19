@@ -26,6 +26,24 @@ class UsuarioCreate(BaseModel):
     def _validar_password(cls, value: str) -> str:
         return validar_password_fuerte(value)
 
+
+class UsuarioAdminCreate(UsuarioCreate):
+    nombres: str = Field(min_length=2, max_length=30)
+    apellidos: str = Field(min_length=2, max_length=30)
+    tipo_documento: str = Field(
+        min_length=2,
+        max_length=30,
+        pattern="^(CC|CE|TI|PASAPORTE|NIT)$",
+    )
+    numero_documento: str = Field(min_length=5, max_length=12, pattern=r"^\d+$")
+    direccion: str | None = Field(default=None, min_length=6, max_length=40)
+    telefono: str | None = Field(default=None, min_length=10, max_length=15)
+    email: EmailStr = Field(min_length=5, max_length=40)
+    password: str = Field(min_length=8, max_length=50)
+    id_rol: int = Field(gt=0)
+    foto: str | None = Field(default=None, max_length=500)
+
+
 class UsuarioResponse(BaseModel):
     id_usuario: int
     id_rol: int
@@ -111,12 +129,21 @@ class UsuarioAdminUpdate(BaseModel):
     estado: str | None = Field(default=None, pattern="^(activo|inactivo|bloqueado)$")
 
 
+class UsuarioPerfilUpdate(BaseModel):
+    nombres: str | None = Field(default=None, min_length=2, max_length=100)
+    apellidos: str | None = Field(default=None, min_length=2, max_length=100)
+    telefono: str | None = Field(default=None, max_length=30)
+    direccion: str | None = Field(default=None, max_length=200)
+    foto: str | None = Field(default=None, max_length=500)
+
+
 class UsuarioAdminFullUpdate(BaseModel):
     """Permite al administrador editar los datos completos de un usuario/empleado."""
     nombres: str | None = Field(default=None, min_length=2, max_length=100)
     apellidos: str | None = Field(default=None, min_length=2, max_length=100)
     telefono: str | None = Field(default=None, max_length=30)
     direccion: str | None = Field(default=None, max_length=200)
+    foto: str | None = Field(default=None, max_length=500)
     id_rol: int | None = None
     estado: str | None = Field(default=None, pattern="^(activo|inactivo|bloqueado)$")
 

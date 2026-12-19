@@ -25,6 +25,14 @@ export function AuthProvider({ children }) {
         setUsuario(null);
     }, []);
 
+    const actualizarUsuario = useCallback((cambios) => {
+        const usuarioActualizado = { ...usuario, ...cambios };
+        if (token) {
+            saveSession(token, usuarioActualizado);
+        }
+        setUsuario(usuarioActualizado);
+    }, [token, usuario]);
+
     const rutaPanel = (rol) => {
         if (rol === "admin") return "/admin";
         if (rol === "empleado") return "/empleado";
@@ -38,6 +46,7 @@ export function AuthProvider({ children }) {
         rol: usuario?.rol || null,
         login,
         logout,
+        actualizarUsuario,
         rutaPanel,
     };
 

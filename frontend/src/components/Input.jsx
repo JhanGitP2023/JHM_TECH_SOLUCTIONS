@@ -8,6 +8,8 @@ const Input = ({
     onChange,
     required = false,
     disabled = false,
+    minLength,
+    maxLength,
 }) => {
     return (
         <div>
@@ -18,6 +20,7 @@ const Input = ({
                 name={name} placeholder={placeholder}
                 value={value} onChange={onChange}
                 required={required} disabled={disabled}
+                minLength={minLength} maxLength={maxLength}
                 className="w-full rounded-xl border border-gray-300 bg-white px-4 py-3 text-gray-800 placeholder-gray-400 outline-none transition duration-200 hover:border-gray-400 focus:border-blue-600 focus:ring-4 focus:ring-blue-600/10 disabled:cursor-not-allowed disabled:bg-gray-100" />
         </div>
     );

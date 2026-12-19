@@ -10,11 +10,12 @@ Almacenamiento de imágenes.
 import os
 import uuid
 
-import cloudinary
-import cloudinary.uploader
 from dotenv import load_dotenv
 
 load_dotenv()
+
+import cloudinary  # noqa: E402
+import cloudinary.uploader  # noqa: E402
 
 CLOUDINARY_URL = os.getenv("CLOUDINARY_URL", "").strip()
 CLOUDINARY_CLOUD_NAME = os.getenv("CLOUDINARY_CLOUD_NAME", "").strip()

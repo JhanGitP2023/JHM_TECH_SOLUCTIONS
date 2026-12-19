@@ -5,13 +5,13 @@ const EXTENSIONES_PERMITIDAS = ["image/jpeg", "image/png", "image/webp", "image/
 const TAMANO_MAXIMO_MB = 5;
 
 /**
- * Selector de imagen reutilizable para productos y servicios.
+ * Selector de imagen reutilizable para productos, servicios y perfiles.
  * - Permite cargar un archivo desde el equipo local (no URLs externas).
  * - Valida formato y tamaño en el cliente antes de subir.
  * - Muestra una vista previa y sube el archivo al backend, entregando
- *   la ruta relativa (`onImagenSubida`) para guardarla en el producto/servicio.
+ *   la URL (`onImagenSubida`) para guardarla en el registro correspondiente.
  */
-const SubidorImagen = ({ valor, onImagenSubida, label = "Imagen" }) => {
+const SubidorImagen = ({ valor, onImagenSubida, label = "Imagen", endpoint = "/uploads/imagen" }) => {
     const inputRef = useRef(null);
     const [subiendo, setSubiendo] = useState(false);
     const [error, setError] = useState("");
@@ -39,7 +39,7 @@ const SubidorImagen = ({ valor, onImagenSubida, label = "Imagen" }) => {
 
         try {
             setSubiendo(true);
-            const resultado = await subirImagen(archivo);
+            const resultado = await subirImagen(archivo, endpoint);
             onImagenSubida(resultado.url);
         } catch (err) {
             setError(err.message || "No fue posible subir la imagen.");

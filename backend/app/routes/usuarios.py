@@ -1,14 +1,17 @@
 from fastapi import APIRouter, Depends, HTTPException
 from sqlalchemy import func
+from sqlalchemy.exc import IntegrityError
 from sqlalchemy.orm import Session, joinedload
 from ..database import get_db
 from ..models import Usuario, Rol
 from ..schemas import (
     UsuarioCreate,
+    UsuarioAdminCreate,
     UsuarioResponse,
     UsuarioListResponse,
     UsuarioAdminUpdate,
     UsuarioAdminFullUpdate,
+    UsuarioPerfilUpdate,
     EmpleadoCreate,
     EmpleadoResponse,
 )
@@ -81,12 +84,95 @@ def crear_usuario(
             detail="No fue posible registrar el usuario" )
 
 
+@router.post(
+    "/admin",
+    response_model=UsuarioListResponse,
+    status_code=201,
+    dependencies=[Depends(require_roles("admin"))],
+)
+def crear_usuario_admin(
+    usuario: UsuarioAdminCreate,
+    db: Session = Depends(get_db),
+):
+    rol = db.query(Rol).filter(
+        Rol.id_rol == usuario.id_rol,
+        Rol.estado == "activo",
+    ).first()
+    if not rol:
+        raise HTTPException(status_code=400, detail="El rol indicado no existe o está inactivo")
+
+    if db.query(Usuario).filter(
+        func.lower(Usuario.email) == usuario.email.lower()
+    ).first():
+        raise HTTPException(status_code=400, detail="El correo ya está registrado")
+
+    if db.query(Usuario).filter(
+        Usuario.numero_documento == usuario.numero_documento
+    ).first():
+        raise HTTPException(status_code=400, detail="El número de documento ya está registrado")
+
+    try:
+        nuevo_usuario = Usuario(
+            id_rol=usuario.id_rol,
+            nombres=usuario.nombres,
+            apellidos=usuario.apellidos,
+            tipo_documento=usuario.tipo_documento,
+            numero_documento=usuario.numero_documento,
+            direccion=usuario.direccion,
+            telefono=usuario.telefono,
+            email=usuario.email,
+            password=hash_password(usuario.password),
+            foto=usuario.foto,
+            estado="activo",
+        )
+        db.add(nuevo_usuario)
+        db.commit()
+        db.refresh(nuevo_usuario)
+        return nuevo_usuario
+    except ValueError as error:
+        db.rollback()
+        raise HTTPException(status_code=400, detail=str(error)) from error
+    except IntegrityError as error:
+        db.rollback()
+        raise HTTPException(
+            status_code=400,
+            detail="El correo o el número de documento ya está registrado",
+        ) from error
+
+
 @router.get(
     "/me",
     response_model=UsuarioListResponse,
 )
 def obtener_perfil(usuario: Usuario = Depends(get_current_user)):
     """Devuelve el perfil del usuario autenticado (cualquier rol)."""
+    return usuario
+
+
+@router.patch(
+    "/me",
+    response_model=UsuarioListResponse,
+)
+def actualizar_perfil(
+    cambios: UsuarioPerfilUpdate,
+    db: Session = Depends(get_db),
+    usuario: Usuario = Depends(get_current_user),
+):
+    """Permite al usuario autenticado actualizar sus datos personales."""
+    datos = cambios.model_dump(exclude_unset=True)
+    if not datos:
+        raise HTTPException(status_code=400, detail="No se recibieron cambios")
+    if any(
+        campo in datos and datos[campo] is None
+        for campo in ("nombres", "apellidos")
+    ):
+        raise HTTPException(status_code=400, detail="El nombre y los apellidos no pueden quedar vacíos")
+
+    for campo, valor in datos.items():
+        setattr(usuario, campo, valor)
+
+    db.commit()
+    db.refresh(usuario)
     return usuario
 
 

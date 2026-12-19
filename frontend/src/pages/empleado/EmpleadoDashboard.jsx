@@ -7,16 +7,18 @@ import VentasPanel from "../../components/panels/VentasPanel";
 import FacturasPanel from "../../components/panels/FacturasPanel";
 import PqrPanel from "../../components/panels/PqrPanel";
 import ReportesPanel from "../../components/panels/ReportesPanel";
+import PerfilPanel from "../../components/panels/PerfilPanel";
 import { useAuth } from "../../context/AuthContext";
 
 const TABS = [
-    { id: "dashboard", label: "📊 Dashboard" },
-    { id: "productos", label: "📦 Productos" },
-    { id: "servicios", label: "🛠️ Servicios" },
-    { id: "ventas", label: "💰 Ventas" },
-    { id: "facturacion", label: "🧾 Facturas" },
-    { id: "pqr", label: "📝 PQR" },
-    { id: "reportes", label: "📈 Reportes" },
+    { id: "dashboard", icon: "📊", label: "Dashboard" },
+    { id: "perfil", icon: "👤", label: "Mi perfil" },
+    { id: "productos", icon: "📦", label: "Productos" },
+    { id: "servicios", icon: "🛠️", label: "Servicios" },
+    { id: "ventas", icon: "💰", label: "Ventas" },
+    { id: "facturacion", icon: "🧾", label: "Facturas" },
+    { id: "pqr", icon: "📝", label: "PQR" },
+    { id: "reportes", icon: "📈", label: "Reportes" },
 ];
 
 // El empleado NO tiene acceso a reportes de usuarios/empleados (solo admin).
@@ -35,6 +37,7 @@ const EmpleadoDashboard = () => {
             onCambiarTab={setTabActiva}
         >
             {tabActiva === "dashboard" && <DashboardPanel />}
+            {tabActiva === "perfil" && <PerfilPanel />}
             {/* Los empleados pueden crear y editar, pero no eliminar (puedeEliminar=false) */}
             {tabActiva === "productos" && <ProductosPanel puedeEliminar={false} />}
             {tabActiva === "servicios" && <ServiciosPanel puedeEliminar={false} />}
