@@ -1,0 +1,48 @@
+# Blueprint de Render: crea el servicio web del backend (FastAPI).
+# Render -> New -> Blueprint -> selecciona el repositorio de GitHub.
+# Las variables con "sync: false" te las pedirá Render al crear el servicio
+# (nunca se guardan en el repositorio).
+services:
+  - type: web
+    name: jhm-tech-api
+    runtime: python
+    plan: free
+    region: oregon
+    rootDir: backend
+    buildCommand: pip install --upgrade pip && pip install -r requirements.txt
+    startCommand: uvicorn app.main:app --host 0.0.0.0 --port $PORT --proxy-headers --forwarded-allow-ips="*"
+    healthCheckPath: /health
+    autoDeploy: true
+    envVars:
+      - key: PYTHON_VERSION
+        value: 3.12.8
+      - key: SECRET_KEY
+        generateValue: true
+      - key: ALGORITHM
+        value: HS256
+      - key: ACCESS_TOKEN_EXPIRE_MINUTES
+        value: "30"
+      - key: RESET_TOKEN_EXPIRE_MINUTES
+        value: "30"
+      - key: DATABASE_URL        # Supabase -> Session pooler URI
+        sync: false
+      - key: FRONTEND_URL        # https://tu-proyecto.vercel.app
+        sync: false
+      - key: CLOUDINARY_URL      # cloudinary://API_KEY:API_SECRET@CLOUD_NAME
+        sync: false
+      - key: BREVO_API_KEY
+        sync: false
+      - key: SMTP_FROM           # correo remitente verificado en Brevo
+        sync: false
+      - key: SMTP_FROM_NAME
+        value: JHM Tech Solutions
+      - key: ADMIN_EMAIL
+        sync: false
+      - key: ADMIN_PASSWORD
+        sync: false
+      - key: ADMIN_DOCUMENTO
+        value: "1000000000"
+      - key: OPENAI_API_KEY
+        sync: false
+      - key: OPENAI_MODEL
+        value: gpt-4o-mini

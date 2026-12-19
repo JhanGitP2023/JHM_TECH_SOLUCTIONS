@@ -1,0 +1,17 @@
+
+# Archivos subidos en desarrollo (en producción van a Cloudinary)
+app/uploads/*
+!app/uploads/.gitkeep
+
+# Variables de entorno (NUNCA deben publicarse en GitHub)
+.env
+.env.local
+.env.*.local
+
+# Base de datos local de desarrollo
+*.db
+
+# Cache de Python
+__pycache__/
+*.pyc
+.venv/
