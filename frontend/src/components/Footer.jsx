@@ -120,8 +120,8 @@ function Footer() {
                 </div>
                 <div className="min-w-0">
                   <p className="font-semibold text-gray-200">Email</p>
-                  <a href="mailto:contacto@jhmtechsolutions.com" className="mt-0.5 block break-all text-gray-400 transition hover:text-blue-400">
-                    contacto@jhmtechsolutions.com
+                  <a href="mailto:jhanm1728@gmail.com" className="mt-0.5 block break-all text-gray-400 transition hover:text-blue-400">
+                    jhanm1728@gmail.com
                   </a>
                 </div>
               </div>
@@ -131,8 +131,8 @@ function Footer() {
                 </div>
                 <div>
                   <p className="font-semibold text-gray-200">Teléfono</p>
-                  <a href="tel:+573000000000" className="mt-0.5 block text-gray-400 transition hover:text-blue-400">
-                    +57 300 000 0000
+                  <a href="tel:+573126208295" className="mt-0.5 block text-gray-400 transition hover:text-blue-400">
+                    +57 312 620 82 95
                   </a>
                 </div>
               </div>

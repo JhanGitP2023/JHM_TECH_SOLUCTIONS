@@ -5,8 +5,8 @@ function Contacto() {
     // Datos de contacto
     const datosContacto = [
         { icon: "📍", titulo: "Ubicación", contenido: "Medellín, Antioquia, Colombia", detalle: "Atendemos proyectos presenciales y remotos." },
-        { icon: "📞", titulo: "Teléfono", contenido: "+57 300 000 0000", detalle: "Lunes a viernes, 8:00 a.m. - 6:00 p.m." },
-        { icon: "✉️", titulo: "Correo electrónico", contenido: "contacto@jhmtechsolutions.com", detalle: "Respondemos tus solicitudes lo antes posible." },
+        { icon: "📞", titulo: "Teléfono", contenido: "+57 312 620 82 95", detalle: "Lunes a viernes, 8:00 a.m. - 6:00 p.m." },
+        { icon: "✉️", titulo: "Correo electrónico", contenido: "jhanm1728@gmail.com", detalle: "Respondemos tus solicitudes lo antes posible." },
         { icon: "🕐", titulo: "Horario de atención", contenido: "Lunes - Viernes", detalle: "8:00 a.m. - 6:00 p.m." },
     ];
 
@@ -183,7 +183,7 @@ function Contacto() {
                                     <div className="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl bg-blue-500/10 text-xl">📞</div>
                                     <div>
                                         <h3 className="font-bold text-white">Teléfono</h3>
-                                        <a href="tel:+573000000000" className="mt-1 block text-gray-400 transition hover:text-blue-400">+57 300 000 0000</a>
+                                        <a href="tel:+573126208295" className="mt-1 block text-gray-400 transition hover:text-blue-400">+57 312 620 82 95</a>
                                     </div>
                                 </div>
 
@@ -191,7 +191,7 @@ function Contacto() {
                                     <div className="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl bg-blue-500/10 text-xl">✉️</div>
                                     <div>
                                         <h3 className="font-bold text-white">Correo</h3>
-                                        <a href="mailto:contacto@jhmtechsolutions.com" className="mt-1 block text-gray-400 transition hover:text-blue-400">contacto@jhmtechsolutions.com</a>
+                                        <a href="mailto:jhanm1728@gmail.com" className="mt-1 block text-gray-400 transition hover:text-blue-400">jhanm1728@gmail.com</a>
                                     </div>
                                 </div>
 

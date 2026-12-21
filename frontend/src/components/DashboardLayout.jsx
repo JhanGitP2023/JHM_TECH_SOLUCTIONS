@@ -12,7 +12,7 @@ const DashboardLayout = ({ titulo, subtitulo, tabs, tabActiva, onCambiarTab, chi
     const [sidebarColapsado, setSidebarColapsado] = useState(false);
 
     return (
-        <div className="flex min-h-screen bg-gray-50">
+        <div className="flex min-h-screen min-w-0 bg-gray-50 text-left">
             <Sidebar
                 tabs={tabs}
                 tabActiva={tabActiva}
@@ -23,7 +23,7 @@ const DashboardLayout = ({ titulo, subtitulo, tabs, tabActiva, onCambiarTab, chi
                 onToggleColapsar={() => setSidebarColapsado((actual) => !actual)}
             />
 
-            <div className={`flex min-h-screen flex-1 flex-col transition-[margin] duration-300 ${sidebarColapsado ? "lg:ml-20" : "lg:ml-72"}`}>
+            <div className={`flex min-h-screen min-w-0 flex-1 flex-col transition-[margin] duration-300 ${sidebarColapsado ? "lg:ml-20" : "lg:ml-72"}`}>
                 {/* BARRA SUPERIOR (solo visible en móvil para abrir el sidebar) */}
                 <header className="sticky top-0 z-30 flex items-center gap-3 border-b border-gray-200 bg-white px-4 py-4 shadow-sm lg:hidden">
                     <button
@@ -36,20 +36,20 @@ const DashboardLayout = ({ titulo, subtitulo, tabs, tabActiva, onCambiarTab, chi
                             <path strokeLinecap="round" strokeLinejoin="round" d="M4 6h16M4 12h16M4 18h16" />
                         </svg>
                     </button>
-                    <div>
-                        <h1 className="text-base font-extrabold text-gray-900">{titulo}</h1>
-                        {subtitulo && <p className="text-xs text-gray-500">{subtitulo}</p>}
+                    <div className="min-w-0 flex-1">
+                        <h1 className="break-words text-base font-extrabold text-gray-900">{titulo}</h1>
+                        {subtitulo && <p className="break-words text-xs text-gray-500">{subtitulo}</p>}
                     </div>
                 </header>
 
                 {/* ENCABEZADO DESKTOP */}
-                <div className="hidden border-b border-gray-200 bg-white px-8 py-6 lg:block">
+                <div className="hidden min-w-0 border-b border-gray-200 bg-white px-8 py-6 text-left lg:block">
                     <h1 className="text-2xl font-extrabold text-gray-900">{titulo}</h1>
                     {subtitulo && <p className="text-sm text-gray-500">{subtitulo}</p>}
                 </div>
 
                 {/* CONTENIDO */}
-                <main className="min-h-[70vh] flex-1 px-4 py-8 sm:px-6 lg:px-8">{children}</main>
+                <main className="min-h-[70vh] min-w-0 w-full flex-1 px-4 py-8 text-left sm:px-6 lg:px-8">{children}</main>
             </div>
             {mostrarChatbot && <ChatbotWidget />}
         </div>

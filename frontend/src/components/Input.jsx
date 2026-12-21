@@ -15,6 +15,7 @@ const Input = ({
         <div>
             <label htmlFor={name} className="mb-2 block text-sm font-semibold text-gray-700">
                 {label}
+                {required && <span className="ml-1 text-red-500" aria-hidden="true">*</span>}
             </label>
             <input type={type} id={name}
                 name={name} placeholder={placeholder}

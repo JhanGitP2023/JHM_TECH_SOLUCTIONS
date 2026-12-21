@@ -75,15 +75,19 @@ function Productos() {
 
       <section className="bg-gray-50 px-6 py-16 lg:px-8">
         <div className="mx-auto max-w-7xl">
-          <div className="mb-10 max-w-3xl">
-            <span className="text-sm font-bold uppercase tracking-widest text-blue-600">Nuestro portafolio</span>
-            <h2 className="mt-2 text-3xl font-extrabold text-gray-900 sm:text-4xl">
-              Soluciones para diferentes necesidades
-            </h2>
-            <p className="mt-3 leading-7 text-gray-600">
-              Selecciona una categoría para conocer las soluciones disponibles y encuentra la alternativa que mejor se adapte a tu proyecto.
-            </p>
-          </div>
+         <div className="mx-auto mb-10 max-w-3xl text-center">
+  <span className="text-sm font-bold uppercase tracking-widest text-blue-600">
+    Nuestro portafolio
+  </span>
+
+  <h2 className="mt-2 text-3xl font-extrabold text-gray-900 sm:text-4xl">
+    Soluciones para diferentes necesidades
+  </h2>
+
+  <p className="mt-3 leading-7 text-gray-600">
+    Selecciona una categoría para conocer las soluciones disponibles y encuentra la alternativa que mejor se adapte a tu proyecto.
+  </p>
+</div>
 
           {error && (
             <div className="mb-8 rounded-2xl border border-red-200 bg-red-50 p-6 text-center text-red-700">
@@ -168,17 +172,19 @@ function Productos() {
 
       <section className="bg-white px-6 py-16 lg:px-8">
         <div className="mx-auto max-w-7xl">
-          <div className="mb-10 max-w-3xl">
-            <span className="text-sm font-bold uppercase tracking-widest text-blue-600">Soluciones a la medida</span>
+          <div className="mx-auto mb-10 max-w-3xl text-center">
+  <span className="text-sm font-bold uppercase tracking-widest text-blue-600">
+    Soluciones a la medida
+  </span>
 
-            <h2 className="mt-2 text-3xl font-extrabold text-gray-900 sm:text-4xl">
-              No todos los proyectos necesitan la misma solución
-            </h2>
+  <h2 className="mt-2 text-3xl font-extrabold text-gray-900 sm:text-4xl">
+    No todos los proyectos necesitan la misma solución
+  </h2>
 
-            <p className="mt-3 leading-7 text-gray-600">
-              En JHM Tech Solutions analizamos las necesidades de cada cliente para recomendar, adaptar o desarrollar una solución tecnológica acorde con sus objetivos.
-            </p>
-          </div>
+  <p className="mt-3 leading-7 text-gray-600">
+    En JHM Tech Solutions analizamos las necesidades de cada cliente para recomendar, adaptar o desarrollar una solución tecnológica acorde con sus objetivos.
+  </p>
+</div>
 
           <div className="grid gap-5 md:grid-cols-3">
             <div className="rounded-2xl border border-gray-200 bg-gray-50 p-6">

@@ -1,6 +1,7 @@
 import React from "react";
 import { Link } from "react-router-dom";
 import Carousel from "../components/Carousel";
+import TechnologyCarousel from "../components/TechnologyCarousel";
 import WhatsAppButton from "../components/WhatsAppButton";
 function Index() {
   const servicios = [
@@ -16,11 +17,6 @@ function Index() {
     { icon: "🚀", title: "Transformación Digital", description: "Diseñamos estrategias para modernizar procesos empresariales mediante herramientas digitales." },
     { icon: "🏗️", title: "Arquitectura de Software", description: "Analizamos y diseñamos arquitecturas robustas, escalables y preparadas para el crecimiento." },
     { icon: "⚙️", title: "Consultoría TI", description: "Evaluamos tu infraestructura tecnológica y proponemos soluciones alineadas con tus objetivos." },
-  ];
-  const tecnologias = [
-    "React", "Vite", "Node.js", "JavaScript", "MySQL",
-    "MongoDB", "Docker", "Git", "GitHub", "APIs REST",
-    "Cloud", "IA"
   ];
   return (
     <div className="min-h-screen bg-white text-gray-800">
@@ -157,48 +153,50 @@ function Index() {
         </div>
       </section>
 
-      {/* CONSULTORÍAS */}
-      <section className="bg-gray-50 px-6 py-20">
-        <div className="mx-auto max-w-7xl">
+     {/* CONSULTORÍAS */}
+<section className="bg-gray-50 px-6 py-20">
+  <div className="mx-auto max-w-7xl">
 
-          <div className="mb-12 max-w-3xl">
-            <span className="text-sm font-bold uppercase tracking-widest text-blue-600">
-              Asesorías y consultorías
-            </span>
+    <div className="mx-auto mb-12 max-w-3xl text-center">
 
-            <h2 className="mt-3 text-3xl font-extrabold text-gray-900 sm:text-4xl">
-              Te acompañamos en cada decisión tecnológica
-            </h2>
+      <span className="text-sm font-bold uppercase tracking-widest text-blue-600">
+        Asesorías y consultorías
+      </span>
 
-            <p className="mt-4 leading-7 text-gray-600">
-              Analizamos tus necesidades y proponemos alternativas
-              tecnológicas alineadas con los objetivos de tu organización.
-            </p>
+      <h2 className="mt-3 text-3xl font-extrabold text-gray-900 sm:text-4xl">
+        Te acompañamos en cada decisión tecnológica
+      </h2>
+
+      <p className="mt-4 leading-7 text-gray-600">
+        Analizamos tus necesidades y proponemos alternativas
+        tecnológicas alineadas con los objetivos de tu organización.
+      </p>
+
+    </div>
+
+    <div className="grid gap-6 sm:grid-cols-2 lg:grid-cols-4">
+      {consultorias.map((consultoria) => (
+        <article
+          key={consultoria.title}
+          className="rounded-2xl border border-gray-200 bg-white p-6 shadow-sm transition duration-300 hover:-translate-y-1 hover:border-blue-300 hover:shadow-lg"
+        >
+          <div className="flex h-12 w-12 items-center justify-center rounded-xl bg-blue-50 text-2xl">
+            {consultoria.icon}
           </div>
 
-          <div className="grid gap-6 sm:grid-cols-2 lg:grid-cols-4">
-            {consultorias.map((consultoria) => (
-              <article
-                key={consultoria.title}
-                className="rounded-2xl border border-gray-200 bg-white p-6 shadow-sm transition duration-300 hover:-translate-y-1 hover:border-blue-300 hover:shadow-lg"
-              >
-                <div className="flex h-12 w-12 items-center justify-center rounded-xl bg-blue-50 text-2xl">
-                  {consultoria.icon}
-                </div>
+          <h3 className="mt-4 font-bold text-gray-900">
+            {consultoria.title}
+          </h3>
 
-                <h3 className="mt-4 font-bold text-gray-900">
-                  {consultoria.title}
-                </h3>
+          <p className="mt-3 text-sm leading-6 text-gray-600">
+            {consultoria.description}
+          </p>
+        </article>
+      ))}
+    </div>
 
-                <p className="mt-3 text-sm leading-6 text-gray-600">
-                  {consultoria.description}
-                </p>
-              </article>
-            ))}
-          </div>
-
-        </div>
-      </section>
+  </div>
+</section>
 
       {/* TECNOLOGÍAS */}
       <section className="bg-gray-950 px-6 py-16">
@@ -210,19 +208,12 @@ function Index() {
             </span>
 
             <h2 className="mt-3 text-3xl font-extrabold text-white">
-              Herramientas que utilizamos
+              Algunas de las herramientas que utilizamos
             </h2>
           </div>
 
-          <div className="mt-10 flex flex-wrap justify-center gap-3">
-            {tecnologias.map((tecnologia) => (
-              <span
-                key={tecnologia}
-                className="rounded-full border border-gray-700 bg-gray-900 px-5 py-2.5 text-sm font-semibold text-gray-300 transition hover:border-blue-500 hover:text-blue-400"
-              >
-                {tecnologia}
-              </span>
-            ))}
+          <div className="mt-10">
+            <TechnologyCarousel />
           </div>
 
         </div>

@@ -32,24 +32,32 @@ function QuienesSomos() {
 
   const aliados = [
     {
-      icon: "☁️",
-      title: "Tecnología Cloud",
-      description: "Soluciones y servicios basados en la nube.",
+      title: "SENA",
+      logo: "https://www.sena.edu.co/sena.png",
+      logoAlt: "Logotipo oficial del SENA",
+      description:
+        "Institución pública que impulsa la formación profesional y el desarrollo de competencias para el trabajo.",
     },
     {
-      icon: "💻",
-      title: "Desarrollo de Software",
-      description: "Tecnologías modernas para aplicaciones empresariales.",
+      title: "Tecnoacademia",
+      logo: "/aliados/tecnoacademia.png",
+      logoAlt: "Logotipo de SENA Tecnoacademia Medellín",
+      description:
+        "Espacio del SENA que acerca a jóvenes a la ciencia, la tecnología y la innovación.",
     },
     {
-      icon: "🔐",
-      title: "Seguridad TI",
-      description: "Buenas prácticas para proteger información y sistemas.",
+      title: "Fábrica de Software",
+      logo: "/aliados/politecnico-medellin.png",
+      logoAlt: "Logotipo del Politécnico de Medellín",
+      description:
+        "Programa de formación en desarrollo de software, diseño, implementación y bases de datos.",
     },
     {
-      icon: "🤖",
-      title: "Innovación e IA",
-      description: "Automatización e inteligencia artificial aplicada.",
+      title: "Politécnico de Medellín",
+      logo: "/aliados/politecnico-medellin.png",
+      logoAlt: "Logotipo del Politécnico de Medellín",
+      description:
+        "Institución educativa de Medellín con programas técnicos y formación para el trabajo.",
     },
   ];
 
@@ -356,75 +364,62 @@ function QuienesSomos() {
       {/* =====================================================
           ALIADOS
       ====================================================== */}
-      <section className="bg-white px-6 py-20">
+      <section className="relative overflow-hidden bg-gradient-to-b from-gray-50 via-white to-blue-50/60 px-6 py-20 lg:py-24">
 
-        <div className="mx-auto max-w-7xl">
+        <div className="pointer-events-none absolute -right-24 -top-24 h-72 w-72 rounded-full bg-blue-100/60 blur-3xl" />
 
-          <div className="mx-auto mb-14 max-w-3xl text-center">
+        <div className="relative mx-auto max-w-7xl">
+
+          <div className="mx-auto mb-12 max-w-3xl text-center">
 
             <span className="text-sm font-bold uppercase tracking-widest text-blue-600">
-              Ecosistema tecnológico
+              Nuestro ecosistema
             </span>
 
             <h2 className="mt-3 text-3xl font-extrabold text-gray-900 sm:text-4xl">
-              Aliados y áreas de colaboración
+              Aliados tecnológicos
             </h2>
 
-            <p className="mt-5 leading-7 text-gray-600">
-              Construimos relaciones y oportunidades de colaboración alrededor
-              de diferentes áreas del ecosistema tecnológico.
+            <p className="mx-auto mt-4 max-w-2xl leading-7 text-gray-600">
+              Organizaciones y equipos que hacen parte de nuestro entorno de
+              colaboración e innovación.
             </p>
 
           </div>
 
-          <div className="grid gap-6 sm:grid-cols-2 lg:grid-cols-4">
+          <div className="grid gap-5 sm:grid-cols-2 lg:grid-cols-4">
 
             {aliados.map((aliado) => (
 
-              <div
+              <article
                 key={aliado.title}
-                className="rounded-2xl border border-gray-200 bg-white p-7 text-center shadow-sm transition duration-300 hover:-translate-y-2 hover:border-blue-300 hover:shadow-lg"
+                className="group relative flex min-h-72 flex-col items-center overflow-hidden rounded-3xl border border-gray-200/80 bg-white p-6 text-center shadow-sm transition duration-300 hover:-translate-y-1 hover:border-blue-200 hover:shadow-xl"
               >
 
-                <div className="mx-auto flex h-16 w-16 items-center justify-center rounded-2xl bg-gray-950 text-3xl">
-                  {aliado.icon}
+                <div className="pointer-events-none absolute -right-8 -top-10 h-24 w-24 rounded-full bg-blue-50 transition duration-500 group-hover:scale-150" />
+
+                <div className="relative flex h-24 w-full max-w-52 items-center justify-center rounded-2xl border border-gray-100 bg-white p-3 transition duration-300 group-hover:scale-105">
+                  <img
+                    src={aliado.logo}
+                    alt={aliado.logoAlt}
+                    loading="lazy"
+                    decoding="async"
+                    className="max-h-20 max-w-full object-contain"
+                  />
                 </div>
 
-                <h3 className="mt-5 font-bold text-gray-900">
+                <h3 className="relative mt-5 text-lg font-extrabold leading-snug text-gray-900">
                   {aliado.title}
                 </h3>
 
-                <p className="mt-3 text-sm leading-6 text-gray-600">
+                <p className="relative mt-2 text-sm leading-6 text-gray-600">
                   {aliado.description}
                 </p>
 
-              </div>
+              </article>
 
             ))}
 
-          </div>
-
-          {/* Espacio para logos reales */}
-          <div className="mt-12 rounded-2xl border border-dashed border-gray-300 bg-gray-50 p-8 text-center">
-
-            <p className="text-sm font-semibold text-gray-500">
-              Espacio destinado para los logos de aliados tecnológicos
-            </p>
-
-            <div className="mt-6 flex flex-wrap justify-center gap-4">
-
-              {["ALIADO 01", "ALIADO 02", "ALIADO 03", "ALIADO 04"].map(
-                (aliado) => (
-                  <div
-                    key={aliado}
-                    className="flex h-16 min-w-36 items-center justify-center rounded-xl border border-gray-200 bg-white px-6 text-xs font-bold tracking-wider text-gray-400"
-                  >
-                    {aliado}
-                  </div>
-                )
-              )}
-
-            </div>
           </div>
 
         </div>

@@ -419,10 +419,11 @@ const ModalRegister = ({ isOpen, onClose }) => {
                         </div>
                         <div className="rounded-xl bg-gray-50 p-3">
                             <div className="flex items-start gap-3">
-                                <input type="checkbox" id="terminos" checked={formData.terminos} onChange={handleTerms} className="mt-1 h-4 w-4 rounded border-gray-300 text-blue-600 focus:ring-blue-500" />
+                                <input type="checkbox" id="terminos" checked={formData.terminos} onChange={handleTerms} required className="mt-1 h-4 w-4 rounded border-gray-300 text-blue-600 focus:ring-blue-500" />
 
                                 <label htmlFor="terminos" className="text-sm leading-5 text-gray-600">
                                     Acepto los términos y condiciones y autorizo el tratamiento de mis datos personales.
+                                    <span className="ml-1 text-red-500" aria-hidden="true">*</span>
                                 </label>
                             </div>
                             {errors.terminos && (
