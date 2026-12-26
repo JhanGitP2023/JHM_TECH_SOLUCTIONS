@@ -1,7 +1,7 @@
 """
 Integración del chatbot con un servicio de Inteligencia Artificial
-(OpenAI API). La clave de acceso se configura mediante la variable de
-entorno OPENAI_API_KEY (nunca se escribe en el código fuente).
+(Gemini API y OpenAI API). Las claves se configuran mediante variables de
+entorno y nunca se escriben en el código fuente.
 
 Si la variable no está configurada, el chatbot sigue funcionando con un
 motor de respuestas basado en reglas (palabras clave), en modo
@@ -11,12 +11,24 @@ motor de respuestas basado en reglas (palabras clave), en modo
 
 import os
 
+import httpx
 from dotenv import load_dotenv
 
 load_dotenv()
 
+GEMINI_API_KEY = os.getenv("GEMINI_API_KEY", "").strip()
+GEMINI_MODEL = os.getenv("GEMINI_MODEL", "gemini-3.8-flash").strip()
 OPENAI_API_KEY = os.getenv("OPENAI_API_KEY", "").strip()
 OPENAI_MODEL = os.getenv("OPENAI_MODEL", "gpt-4o-mini")
+
+GEMINI_API_URL = "https://generativelanguage.googleapis.com/v1beta/models"
+PLACEHOLDER_API_KEYS = {
+    "",
+    "aqui va la clave de gemini",
+    "your_api_key",
+    "tu_api_key",
+    "replace_me",
+}
 
 SYSTEM_PROMPT = """Eres el asistente virtual de JHM Tech Solutions, una empresa \
 colombiana de soluciones tecnológicas (productos de hardware/software y \
@@ -85,6 +97,44 @@ def _respuesta_basada_en_reglas(mensaje: str) -> str:
     )
 
 
+def _tiene_clave_valida(clave: str) -> bool:
+    """Ignora valores de plantilla que no son claves de proveedor."""
+    return clave.strip().lower() not in PLACEHOLDER_API_KEYS
+
+
+def _generar_respuesta_gemini(mensaje: str, historial: list[dict]) -> str:
+    """Llama a Gemini GenerateContent usando la clave configurada en el servidor."""
+    contents = [
+        {
+            "role": "user" if item.get("role") == "user" else "model",
+            "parts": [{"text": item["content"]}],
+        }
+        for item in historial[-10:]
+        if item.get("role") in {"user", "assistant"} and item.get("content")
+    ]
+    contents.append({"role": "user", "parts": [{"text": mensaje}]})
+
+    response = httpx.post(
+        f"{GEMINI_API_URL}/{GEMINI_MODEL}:generateContent",
+        headers={"x-goog-api-key": GEMINI_API_KEY},
+        json={
+            "systemInstruction": {"parts": [{"text": SYSTEM_PROMPT}]},
+            "contents": contents,
+            "generationConfig": {
+                "maxOutputTokens": 350,
+                "temperature": 0.6,
+            },
+        },
+        timeout=30,
+    )
+    response.raise_for_status()
+    parts = response.json()["candidates"][0]["content"]["parts"]
+    texto = "".join(part.get("text", "") for part in parts).strip()
+    if not texto:
+        raise ValueError("Gemini devolvió una respuesta vacía")
+    return texto
+
+
 def generar_respuesta_chatbot(mensaje: str, historial: list[dict]) -> tuple[str, str]:
     """
     Genera una respuesta del chatbot para el mensaje del usuario.
@@ -92,7 +142,14 @@ def generar_respuesta_chatbot(mensaje: str, historial: list[dict]) -> tuple[str,
     `historial` es una lista de {"role": "user"|"assistant", "content": str}
     con los últimos mensajes de la conversación (para dar contexto a la IA).
     """
-    if not OPENAI_API_KEY:
+    if _tiene_clave_valida(GEMINI_API_KEY):
+        try:
+            return _generar_respuesta_gemini(mensaje, historial), "ia"
+        except Exception as error:  # pragma: no cover
+            print(f"[chatbot] Error al llamar a Gemini: {error}")
+            return _respuesta_basada_en_reglas(mensaje), "reglas"
+
+    if not _tiene_clave_valida(OPENAI_API_KEY):
         return _respuesta_basada_en_reglas(mensaje), "reglas"
 
     try:

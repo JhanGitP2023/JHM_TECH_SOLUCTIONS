@@ -1,6 +1,6 @@
 import React from "react";
 import { Link } from "react-router-dom";
-import WhatsAppButton from "../components/WhatsAppButton";
+import heroBackground from "../assets/images/asesoria.png";
 
 function QuienesSomos() {
   const valores = [
@@ -88,7 +88,11 @@ function QuienesSomos() {
       {/* =====================================================
           HERO
       ====================================================== */}
-      <section className="relative overflow-hidden bg-gray-950">
+      <section
+        className="relative overflow-hidden bg-gray-950 bg-cover bg-center"
+        style={{ backgroundImage: `url(${heroBackground})` }}
+      >
+        <div className="absolute inset-0 bg-gray-950/70" />
 
         {/* Luces decorativas */}
         <div className="pointer-events-none absolute -left-40 -top-40 h-96 w-96 rounded-full bg-blue-600/20 blur-3xl" />
@@ -552,7 +556,6 @@ function QuienesSomos() {
         </div>
 
       </section>
-<WhatsAppButton />
     </div>
   );
 }

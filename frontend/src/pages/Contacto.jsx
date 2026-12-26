@@ -1,5 +1,6 @@
 import React from "react";
-import WhatsAppButton from "../components/WhatsAppButton";
+import heroBackground from "../assets/images/Ciberseguridad.png";
+
 function Contacto() {
 
     // Datos de contacto
@@ -24,7 +25,11 @@ function Contacto() {
         <div className="min-h-screen bg-white text-gray-800">
 
             {/* Hero */}
-            <section className="relative overflow-hidden bg-gray-950">
+            <section
+                className="relative overflow-hidden bg-gray-950 bg-cover bg-center"
+                style={{ backgroundImage: `url(${heroBackground})` }}
+            >
+                <div className="absolute inset-0 bg-gray-950/70" />
                 <div className="pointer-events-none absolute -left-40 -top-40 h-96 w-96 rounded-full bg-blue-600/20 blur-3xl" />
                 <div className="pointer-events-none absolute -bottom-40 -right-40 h-96 w-96 rounded-full bg-cyan-500/10 blur-3xl" />
 
@@ -224,7 +229,6 @@ function Contacto() {
                 </div>
             </section>
 
-<WhatsAppButton />
         </div>
     );
 }

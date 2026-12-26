@@ -1,8 +1,8 @@
 import React, { useEffect, useMemo, useState } from "react";
-import WhatsAppButton from "../components/WhatsAppButton";
 import ModalProducto from "../components/ModalProducto";
 import { apiFetch, resolverUrlArchivo } from "../utils/api";
 import { calcularIva, formatearMoneda } from "../utils/iva";
+import heroBackground from "../assets/images/base_datos.png";
 
 function Productos() {
   const [productos, setProductos] = useState([]);
@@ -37,7 +37,11 @@ function Productos() {
 
   return (
     <div className="min-h-screen bg-white text-gray-800">
-      <section className="relative overflow-hidden bg-gray-950">
+      <section
+        className="relative overflow-hidden bg-gray-950 bg-cover bg-center"
+        style={{ backgroundImage: `url(${heroBackground})` }}
+      >
+        <div className="absolute inset-0 bg-gray-950/70" />
         <div className="pointer-events-none absolute -left-40 -top-40 h-96 w-96 rounded-full bg-blue-600/20 blur-3xl" />
         <div className="pointer-events-none absolute -bottom-40 -right-40 h-96 w-96 rounded-full bg-cyan-500/10 blur-3xl" />
         <div className="relative mx-auto max-w-7xl px-6 py-16 lg:px-8 lg:py-20">
@@ -229,7 +233,6 @@ function Productos() {
         </div>
       </section>
 
-      <WhatsAppButton />
     </div>
   );
 }

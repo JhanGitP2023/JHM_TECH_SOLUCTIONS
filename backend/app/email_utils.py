@@ -319,3 +319,5 @@ def enviar_correo_bienvenida_empleado(
     _enviar_correo(
         destinatario, "Bienvenido a JHM Tech Solutions", html, texto_plano
     )
+
+

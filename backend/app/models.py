@@ -1,3 +1,5 @@
+from datetime import datetime, timezone
+
 from sqlalchemy import (
     Column,
     Integer,
@@ -256,7 +258,7 @@ class Pqr(Base):
 
 
 class Conversacion(Base):
-    """Hilo de conversación del chatbot (puede ser de un visitante anónimo)."""
+    """Hilo de conversación del chatbot asociado a un cliente verificado."""
 
     __tablename__ = "conversaciones"
     id_conversacion = Column(Integer, primary_key=True, index=True, autoincrement=True)
@@ -282,3 +284,17 @@ class Mensaje(Base):
     fecha_envio = Column(TIMESTAMP, server_default=func.now())
 
     conversacion = relationship("Conversacion", back_populates="mensajes")
+
+
+class ChatbotAccessAttempt(Base):
+    """Intentos recientes de acceso al chat, identificados por cédula hasheada."""
+
+    __tablename__ = "chatbot_access_attempts"
+    id_intento = Column(Integer, primary_key=True, index=True, autoincrement=True)
+    documento_hash = Column(String(64), nullable=False, index=True)
+    fecha_creacion = Column(
+        DateTime(timezone=True),
+        default=lambda: datetime.now(timezone.utc),
+        nullable=False,
+        index=True,
+    )

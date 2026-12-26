@@ -2,7 +2,7 @@ import React from "react";
 import { Link } from "react-router-dom";
 import Carousel from "../components/Carousel";
 import TechnologyCarousel from "../components/TechnologyCarousel";
-import WhatsAppButton from "../components/WhatsAppButton";
+import heroBackground from "../assets/images/arquitectura.png";
 function Index() {
   const servicios = [
     { icon: "💻", title: "Desarrollo de Software", description: "Diseñamos y desarrollamos aplicaciones web modernas, escalables y adaptadas a las necesidades de cada negocio." },
@@ -21,7 +21,11 @@ function Index() {
   return (
     <div className="min-h-screen bg-white text-gray-800">
       {/* HERO + CAROUSEL */}
-      <section className="relative overflow-hidden bg-gray-950">
+      <section
+        className="relative overflow-hidden bg-gray-950 bg-cover bg-center"
+        style={{ backgroundImage: `url(${heroBackground})` }}
+      >
+        <div className="absolute inset-0 bg-gray-950/70" />
         <div className="absolute -left-40 -top-40 h-96 w-96 rounded-full bg-blue-600/20 blur-3xl" />
         <div className="absolute -bottom-40 -right-40 h-96 w-96 rounded-full bg-cyan-500/10 blur-3xl" />
         <div className="relative mx-auto grid max-w-7xl items-center gap-10 px-6 py-12 lg:grid-cols-2 lg:gap-14 lg:py-16">
@@ -243,7 +247,6 @@ function Index() {
       </section>
 
       {/* WHATSAPP */}
-      <WhatsAppButton />
 
     </div>
   );

@@ -11,7 +11,9 @@ const Login = () => {
     const location = useLocation();
     const { login, rutaPanel } = useAuth();
     // ESTADO DEL MODAL
-    const [isModalOpen, setIsModalOpen] = useState(false);
+    const [isModalOpen, setIsModalOpen] = useState(
+        () => new URLSearchParams(location.search).get("registro") === "1"
+    );
 
     // DATOS DEL LOGIN
     const [formData, setFormData] = useState({

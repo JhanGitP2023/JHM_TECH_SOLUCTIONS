@@ -483,6 +483,24 @@ class MensajeChatbotRequest(BaseModel):
     nombre_visitante: str | None = Field(default=None, max_length=100)
 
 
+class ChatbotVerificarCuentaRequest(BaseModel):
+    numero_documento: str = Field(min_length=5, max_length=30, pattern=r"^\d+$")
+    password: str = Field(min_length=1, max_length=72)
+
+
+class ChatbotUsuarioVerificado(BaseModel):
+    nombres: str
+    apellidos: str
+    email: EmailStr
+
+
+class ChatbotIdentidadResponse(BaseModel):
+    verificado: bool
+    mensaje: str
+    token: str | None = None
+    usuario: ChatbotUsuarioVerificado | None = None
+
+
 class MensajeResponse2(BaseModel):
     remitente: str
     contenido: str

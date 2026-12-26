@@ -1,9 +1,9 @@
 import React, { useEffect, useMemo, useState } from "react";
 import { Link } from "react-router-dom";
-import WhatsAppButton from "../components/WhatsAppButton";
 import ModalServicio from "../components/ModalServicio";
 import { apiFetch, resolverUrlArchivo } from "../utils/api";
 import { calcularIva, formatearMoneda } from "../utils/iva";
+import heroBackground from "../assets/images/desarrollo_software.png";
 
 function Servicios() {
 
@@ -62,7 +62,11 @@ function Servicios() {
           HERO
       ====================================================== */}
 
-      <section className="relative overflow-hidden bg-gray-950">
+      <section
+        className="relative overflow-hidden bg-gray-950 bg-cover bg-center"
+        style={{ backgroundImage: `url(${heroBackground})` }}
+      >
+        <div className="absolute inset-0 bg-gray-950/70" />
 
         <div className="pointer-events-none absolute -left-40 -top-40 h-96 w-96 rounded-full bg-blue-600/20 blur-3xl" />
 
@@ -689,7 +693,6 @@ function Servicios() {
         </div>
 
       </section>
-<WhatsAppButton />
     </div>
   );
 }
