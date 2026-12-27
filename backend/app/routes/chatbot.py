@@ -15,7 +15,7 @@ from ..auth import (
 )
 from ..chatbot_ai import generar_respuesta_chatbot
 from ..database import get_db
-from ..models import ChatbotAccessAttempt, Conversacion, Mensaje, Rol, Usuario
+from ..models import ChatbotAccessAttempt, Conversacion, Mensaje, Usuario
 from ..schemas import (
     ChatbotIdentidadResponse,
     ChatbotVerificarCuentaRequest,
@@ -40,7 +40,7 @@ def verificar_cuenta_chatbot(
     datos: ChatbotVerificarCuentaRequest,
     db: Session = Depends(get_db),
 ):
-    """Valida cédula y contraseña sin revelar perfiles ante credenciales incorrectas."""
+    """Valida cédula y contraseña de usuarios activos sin revelar perfiles."""
     ahora = datetime.now(timezone.utc)
     limite_intentos = ahora - timedelta(minutes=CHATBOT_VENTANA_INTENTOS_MINUTOS)
     db.query(ChatbotAccessAttempt).filter(
@@ -67,13 +67,10 @@ def verificar_cuenta_chatbot(
 
     usuario = (
         db.query(Usuario)
-        .join(Rol)
         .filter(
             Usuario.numero_documento == datos.numero_documento,
             Usuario.tipo_documento == "CC",
             Usuario.estado == "activo",
-            Rol.nombre == "cliente",
-            Rol.estado == "activo",
         )
         .first()
     )

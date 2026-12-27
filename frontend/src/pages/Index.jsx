@@ -3,20 +3,22 @@ import { Link } from "react-router-dom";
 import Carousel from "../components/Carousel";
 import TechnologyCarousel from "../components/TechnologyCarousel";
 import heroBackground from "../assets/images/arquitectura.png";
+import { useSitePreferences } from "../context/SitePreferencesContext";
 function Index() {
+  const { t } = useSitePreferences();
   const servicios = [
-    { icon: "💻", title: "Desarrollo de Software", description: "Diseñamos y desarrollamos aplicaciones web modernas, escalables y adaptadas a las necesidades de cada negocio." },
-    { icon: "🌐", title: "Diseño Web", description: "Creamos sitios web profesionales, responsivos y optimizados para ofrecer una excelente experiencia de usuario." },
-    { icon: "☁️", title: "Soluciones Cloud", description: "Implementamos soluciones en la nube para mejorar la disponibilidad, seguridad y escalabilidad de tus aplicaciones." },
-    { icon: "📊", title: "Datos y Analítica", description: "Convertimos los datos de tu organización en información útil para apoyar la toma de decisiones estratégicas." },
-    { icon: "🔐", title: "Ciberseguridad", description: "Evaluamos y fortalecemos la seguridad de sistemas, aplicaciones e infraestructura tecnológica." },
-    { icon: "🤖", title: "Automatización e IA", description: "Integramos automatización e inteligencia artificial para optimizar procesos y aumentar la productividad." },
+    { icon: "💻", title: t("Desarrollo de Software"), description: t("Diseñamos y desarrollamos aplicaciones web modernas, escalables y adaptadas a las necesidades de cada negocio.") },
+    { icon: "🌐", title: t("Diseño Web"), description: t("Creamos sitios web profesionales, responsivos y optimizados para ofrecer una excelente experiencia de usuario.") },
+    { icon: "☁️", title: t("Soluciones Cloud"), description: t("Implementamos soluciones en la nube para mejorar la disponibilidad, seguridad y escalabilidad de tus aplicaciones.") },
+    { icon: "📊", title: t("Datos y Analítica"), description: t("Convertimos los datos de tu organización en información útil para apoyar la toma de decisiones estratégicas.") },
+    { icon: "🔐", title: t("Ciberseguridad"), description: t("Evaluamos y fortalecemos la seguridad de sistemas, aplicaciones e infraestructura tecnológica.") },
+    { icon: "🤖", title: t("Automatización e IA"), description: t("Integramos automatización e inteligencia artificial para optimizar procesos y aumentar la productividad.") },
   ];
   const consultorias = [
-    { icon: "🧠", title: "Asesoría Tecnológica", description: "Te ayudamos a identificar las tecnologías adecuadas para resolver las necesidades de tu empresa." },
-    { icon: "🚀", title: "Transformación Digital", description: "Diseñamos estrategias para modernizar procesos empresariales mediante herramientas digitales." },
-    { icon: "🏗️", title: "Arquitectura de Software", description: "Analizamos y diseñamos arquitecturas robustas, escalables y preparadas para el crecimiento." },
-    { icon: "⚙️", title: "Consultoría TI", description: "Evaluamos tu infraestructura tecnológica y proponemos soluciones alineadas con tus objetivos." },
+    { icon: "🧠", title: t("Asesoría Tecnológica"), description: t("Te ayudamos a identificar las tecnologías adecuadas para resolver las necesidades de tu empresa.") },
+    { icon: "🚀", title: t("Transformación Digital"), description: t("Diseñamos estrategias para modernizar procesos empresariales mediante herramientas digitales.") },
+    { icon: "🏗️", title: t("Arquitectura de Software"), description: t("Analizamos y diseñamos arquitecturas robustas, escalables y preparadas para el crecimiento.") },
+    { icon: "⚙️", title: t("Consultoría TI"), description: t("Evaluamos tu infraestructura tecnológica y proponemos soluciones alineadas con tus objetivos.") },
   ];
   return (
     <div className="min-h-screen bg-white text-gray-800">
@@ -32,35 +34,35 @@ function Index() {
           {/* INFORMACIÓN */}
           <div className="flex flex-col justify-center">
             <span className="mb-4 inline-flex w-fit rounded-full border border-blue-500/30 bg-blue-500/10 px-4 py-2 text-sm font-semibold text-blue-400">
-              🚀 Tecnología para impulsar tu negocio
+              🚀 {t("Tecnología para impulsar tu negocio")}
             </span>
             <h1 className="text-4xl font-extrabold leading-tight text-white sm:text-5xl lg:text-6xl">
-              Soluciones
+              {t("Soluciones")}
               <span className="block text-blue-500">
-                tecnológicas
+                {t("tecnológicas")}
               </span>
-              para tu negocio
+              {t("para tu negocio")}
            </h1>
             <p className="mt-5 max-w-xl text-lg leading-8 text-gray-400">
-              En{" "}
+              {t("En")}{" "}
               <strong className="text-white">
                 JHM Tech Solutions
               </strong>{" "}
-              transformamos ideas y necesidades empresariales en soluciones
-              tecnológicas innovadoras, eficientes y escalables.
+              {t("transformamos ideas y necesidades empresariales en soluciones")}{" "}
+              {t("tecnológicas innovadoras, eficientes y escalables.")}
             </p>
             <div className="mt-7 flex flex-col gap-3 sm:flex-row">
               <Link
                 to="/contacto"
                 className="rounded-lg bg-blue-600 px-6 py-3 text-center font-bold text-white shadow-lg shadow-blue-600/30 transition duration-300 hover:-translate-y-1 hover:bg-blue-500"
               >
-                Solicitar asesoría
+                {t("Solicitar asesoría")}
               </Link>
               <Link
                 to="/servicios"
                 className="rounded-lg border border-gray-700 px-6 py-3 text-center font-bold text-gray-200 transition duration-300 hover:border-blue-500 hover:text-blue-400"
               >
-                Ver servicios
+                {t("Ver servicios")}
               </Link>
             </div>
             <div className="mt-8 grid grid-cols-3 gap-4 border-t border-gray-800 pt-6">
@@ -69,7 +71,7 @@ function Index() {
                   +10
                 </p>
                 <p className="text-xs text-gray-500">
-                  Soluciones
+                  {t("Soluciones")}
                 </p>
               </div>
               <div>
@@ -77,7 +79,7 @@ function Index() {
                   100%
                 </p>
                 <p className="text-xs text-gray-500">
-                  Orientación
+                  {t("Orientación")}
                 </p>
               </div>
 
@@ -86,7 +88,7 @@ function Index() {
                   24/7
                 </p>
                 <p className="text-xs text-gray-500">
-                  Disponibilidad
+                  {t("Disponibilidad")}
                 </p>
               </div>
             </div>
@@ -113,16 +115,15 @@ function Index() {
 
           <div className="mb-12 text-center">
             <span className="text-sm font-bold uppercase tracking-widest text-blue-600">
-              Servicios tecnológicos
+              {t("Servicios tecnológicos")}
             </span>
 
             <h2 className="mt-3 text-3xl font-extrabold text-gray-900 sm:text-4xl">
-              Soluciones para cada necesidad
+              {t("Soluciones para cada necesidad")}
             </h2>
 
             <p className="mx-auto mt-4 max-w-2xl text-gray-600">
-              Desarrollamos soluciones tecnológicas pensadas para las
-              necesidades reales de tu organización.
+              {t("Desarrollamos soluciones tecnológicas pensadas para las necesidades reales de tu organización.")}
             </p>
           </div>
 
@@ -148,7 +149,7 @@ function Index() {
                   to="/servicios"
                   className="mt-5 inline-flex font-semibold text-blue-600 hover:text-blue-800"
                 >
-                  Conocer servicio →
+                  {t("Conocer servicio")} →
                 </Link>
               </article>
             ))}
@@ -164,16 +165,15 @@ function Index() {
     <div className="mx-auto mb-12 max-w-3xl text-center">
 
       <span className="text-sm font-bold uppercase tracking-widest text-blue-600">
-        Asesorías y consultorías
+        {t("Asesorías y consultorías")}
       </span>
 
       <h2 className="mt-3 text-3xl font-extrabold text-gray-900 sm:text-4xl">
-        Te acompañamos en cada decisión tecnológica
+        {t("Te acompañamos en cada decisión tecnológica")}
       </h2>
 
       <p className="mt-4 leading-7 text-gray-600">
-        Analizamos tus necesidades y proponemos alternativas
-        tecnológicas alineadas con los objetivos de tu organización.
+        {t("Analizamos tus necesidades y proponemos alternativas tecnológicas alineadas con los objetivos de tu organización.")}
       </p>
 
     </div>
@@ -208,11 +208,11 @@ function Index() {
 
           <div className="text-center">
             <span className="text-sm font-bold uppercase tracking-widest text-blue-400">
-              Tecnologías
+              {t("Tecnologías")}
             </span>
 
             <h2 className="mt-3 text-3xl font-extrabold text-white">
-              Algunas de las herramientas que utilizamos
+              {t("Algunas de las herramientas que utilizamos")}
             </h2>
           </div>
 
@@ -228,19 +228,18 @@ function Index() {
         <div className="mx-auto max-w-4xl text-center">
 
           <h2 className="text-3xl font-extrabold text-white sm:text-4xl">
-            ¿Tienes un proyecto en mente?
+            {t("¿Tienes un proyecto en mente?")}
           </h2>
 
           <p className="mx-auto mt-4 max-w-2xl text-blue-100">
-            Conversemos sobre tu idea y encontremos juntos una solución
-            tecnológica.
+            {t("Conversemos sobre tu idea y encontremos juntos una solución tecnológica.")}
           </p>
 
           <Link
             to="/contacto"
             className="mt-7 inline-flex rounded-lg bg-white px-8 py-3.5 font-bold text-blue-600 shadow-xl transition duration-300 hover:-translate-y-1 hover:bg-gray-100"
           >
-            Solicitar asesoría
+            {t("Solicitar asesoría")}
           </Link>
 
         </div>

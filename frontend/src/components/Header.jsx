@@ -1,6 +1,10 @@
 import { useState } from "react";
 import { Link, useLocation, useNavigate } from "react-router-dom";
 import { useAuth } from "../context/AuthContext";
+import {
+    SitePreferencesControls,
+    useSitePreferences,
+} from "../context/SitePreferencesContext";
 
 const Chevron = ({ open }) => (
     <svg className={`h-5 w-5 transition-transform duration-300 ${open ? "rotate-180" : ""}`} fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={2}>
@@ -36,13 +40,14 @@ function Header() {
     const location = useLocation();
     const navigate = useNavigate();
     const { isAuthenticated, usuario, rutaPanel, logout } = useAuth();
+    const { t } = useSitePreferences();
 
     const navItems = [
-        { name: "Inicio", path: "/" },
-        { name: "¿Quiénes Somos?", path: "/quienes-somos" },
-        { name: "Contacto", path: "/contacto" },
-        { name: "Servicios", path: "/servicios" },
-        { name: "Productos", path: "/productos" }
+        { name: t("Inicio"), path: "/" },
+        { name: t("¿Quiénes Somos?"), path: "/quienes-somos" },
+        { name: t("Contacto"), path: "/contacto" },
+        { name: t("Servicios"), path: "/servicios" },
+        { name: t("Productos"), path: "/productos" }
     ];
 
     const isActive = (path) => location.pathname === path;
@@ -95,12 +100,12 @@ function Header() {
 
                                     <Link to={rutaPanel(usuario?.rol)} onClick={closeMenus}
                                         className="flex items-center gap-3 px-4 py-3 text-sm font-semibold text-gray-700 transition hover:bg-blue-50 hover:text-blue-600">
-                                        <PanelIcon /> <span>Mi panel</span>
+                                        <PanelIcon /> <span>{t("Mi panel")}</span>
                                     </Link>
 
                                     <button type="button" onClick={handleLogout}
                                         className="flex w-full items-center gap-3 border-t border-gray-100 px-4 py-3 text-left text-sm font-semibold text-red-500 transition hover:bg-red-50 hover:text-red-600">
-                                        <LogoutIcon /> <span>Cerrar sesión</span>
+                                        <LogoutIcon /> <span>{t("Cerrar sesión")}</span>
                                     </button>
                                 </div>
                             )}
@@ -108,15 +113,16 @@ function Header() {
                     ) : (
                         <Link to="/iniciar-sesion"
                             className={`ml-3 flex shrink-0 items-center justify-center whitespace-nowrap rounded-lg border px-5 py-2.5 text-sm font-bold transition-all duration-300 ${isActive("/iniciar-sesion") ? "border-blue-400 bg-blue-600 text-white shadow-lg shadow-blue-500/30" : "border-blue-500 bg-blue-600 text-white hover:bg-blue-500 hover:shadow-lg hover:shadow-blue-500/30"}`}>
-                            Iniciar Sesión
+                            {t("Iniciar Sesión")}
                         </Link>
                     )}
+                    <SitePreferencesControls />
                 </nav>
 
                 {/* ================= MOBILE BUTTON ================= */}
                 <button type="button" onClick={() => { setMenuOpen(!menuOpen); setUserMenuOpen(false); }}
                     className="rounded-lg border border-gray-700 p-2 text-gray-700 transition hover:border-blue-500 hover:text-blue-500 md:hidden"
-                    aria-label={menuOpen ? "Cerrar menú" : "Abrir menú"}>
+                    aria-label={menuOpen ? t("Cerrar menú") : t("Abrir menú")}>
                     <MenuIcon open={menuOpen} />
                 </button>
             </div>
@@ -146,12 +152,12 @@ function Header() {
                                 <div className="mt-2 overflow-hidden rounded-lg border border-gray-700 bg-gray-900">
                                     <Link to={rutaPanel(usuario?.rol)} onClick={closeMenus}
                                         className="flex items-center gap-3 px-4 py-3 text-sm font-semibold text-gray-200 transition hover:bg-blue-600 hover:text-white">
-                                        <PanelIcon /> <span>Mi panel</span>
+                                        <PanelIcon /> <span>{t("Mi panel")}</span>
                                     </Link>
 
                                     <button type="button" onClick={handleLogout}
                                         className="flex w-full items-center gap-3 border-t border-gray-700 px-4 py-3 text-left text-sm font-semibold text-red-400 transition hover:bg-red-500 hover:text-white">
-                                        <LogoutIcon /> <span>Cerrar sesión</span>
+                                        <LogoutIcon /> <span>{t("Cerrar sesión")}</span>
                                     </button>
                                 </div>
                             )}
@@ -159,9 +165,12 @@ function Header() {
                     ) : (
                         <Link to="/iniciar-sesion" onClick={closeMenus}
                             className="mt-4 rounded-lg bg-blue-600 px-4 py-3 text-center text-sm font-bold text-white shadow-lg shadow-blue-500/20 transition hover:bg-blue-500">
-                            Iniciar Sesión
+                            {t("Iniciar Sesión")}
                         </Link>
                     )}
+                    <div className="mt-4">
+                        <SitePreferencesControls compact />
+                    </div>
                 </nav>
             </div>
 

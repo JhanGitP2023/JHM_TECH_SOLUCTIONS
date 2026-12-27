@@ -4,8 +4,10 @@ import ModalServicio from "../components/ModalServicio";
 import { apiFetch, resolverUrlArchivo } from "../utils/api";
 import { calcularIva, formatearMoneda } from "../utils/iva";
 import heroBackground from "../assets/images/desarrollo_software.png";
+import { useSitePreferences } from "../context/SitePreferencesContext";
 
 function Servicios() {
+  const { t } = useSitePreferences();
 
   // =========================================================
   // SERVICIOS (datos reales gestionados desde el panel administrativo)
@@ -23,13 +25,13 @@ function Servicios() {
         const data = await apiFetch("/servicios/?estado=activo", { auth: false });
         setServicios(data);
       } catch (err) {
-        setError(err.message || "No fue posible cargar los servicios.");
+        setError(err.message || t("No fue posible cargar los servicios."));
       } finally {
         setCargando(false);
       }
     };
     cargarServicios();
-  }, []);
+  }, [t]);
 
   // Las categorías se calculan dinámicamente a partir de los servicios
   // registrados desde el panel administrativo (se evita duplicar información).
@@ -82,18 +84,16 @@ function Servicios() {
 
             <h1 className="mt-6 text-4xl font-extrabold leading-tight text-white sm:text-5xl lg:text-6xl">
 
-              Soluciones tecnológicas
+              {t("Soluciones tecnológicas")}
 
               <span className="block text-blue-500">
-                diseñadas para tu proyecto
+                {t("diseñadas para tu proyecto")}
               </span>
 
             </h1>
 
             <p className="mt-6 max-w-3xl text-lg leading-8 text-gray-400">
-              Ofrecemos servicios de consultoría, asesoría, desarrollo e
-              innovación tecnológica para empresas, emprendimientos y
-              profesionales.
+              {t("Ofrecemos servicios de consultoría, asesoría, desarrollo e innovación tecnológica para empresas, emprendimientos y profesionales.")}
             </p>
 
             <div className="mt-8 flex flex-col gap-4 sm:flex-row">
@@ -102,14 +102,14 @@ function Servicios() {
                 href="#catalogo"
                 className="rounded-lg bg-blue-600 px-7 py-3.5 text-center font-bold text-white shadow-lg shadow-blue-600/20 transition duration-300 hover:-translate-y-1 hover:bg-blue-500"
               >
-                Explorar servicios
+                {t("Explorar servicios")}
               </a>
 
               <Link
                 to="/contacto"
                 className="rounded-lg border border-gray-700 px-7 py-3.5 text-center font-bold text-gray-200 transition duration-300 hover:border-blue-500 hover:text-blue-400"
               >
-                Solicitar cotización
+                {t("Solicitar cotización")}
               </Link>
 
             </div>
@@ -135,12 +135,11 @@ function Servicios() {
             </div>
 
             <h3 className="mt-5 text-xl font-bold text-gray-900">
-              Soluciones a la medida
+              {t("Soluciones a la medida")}
             </h3>
 
             <p className="mt-3 text-sm leading-7 text-gray-600">
-              Diseñamos soluciones adaptadas a las necesidades, objetivos y
-              presupuesto de cada proyecto.
+              {t("Diseñamos soluciones adaptadas a las necesidades, objetivos y presupuesto de cada proyecto.")}
             </p>
 
           </div>
@@ -152,12 +151,11 @@ function Servicios() {
             </div>
 
             <h3 className="mt-5 text-xl font-bold text-gray-900">
-              Acompañamiento
+              {t("Acompañamiento")}
             </h3>
 
             <p className="mt-3 text-sm leading-7 text-gray-600">
-              Acompañamos cada proyecto desde el diagnóstico hasta la
-              implementación y evolución de la solución.
+              {t("Acompañamos cada proyecto desde el diagnóstico hasta la implementación y evolución de la solución.")}
             </p>
 
           </div>
@@ -169,12 +167,11 @@ function Servicios() {
             </div>
 
             <h3 className="mt-5 text-xl font-bold text-gray-900">
-              Orientación a resultados
+              {t("Orientación a resultados")}
             </h3>
 
             <p className="mt-3 text-sm leading-7 text-gray-600">
-              Buscamos que cada inversión tecnológica genere valor y
-              contribuya al crecimiento de nuestros clientes.
+              {t("Buscamos que cada inversión tecnológica genere valor y contribuya al crecimiento de nuestros clientes.")}
             </p>
 
           </div>
@@ -194,17 +191,15 @@ function Servicios() {
           <div className="mx-auto mb-12 max-w-3xl text-center">
 
             <span className="text-sm font-bold uppercase tracking-widest text-blue-400">
-              Tecnologías emergentes
+              {t("Tecnologías emergentes")}
             </span>
 
             <h2 className="mt-3 text-3xl font-extrabold text-white sm:text-4xl">
-              Innovación para el futuro
+              {t("Innovación para el futuro")}
             </h2>
 
             <p className="mt-5 leading-7 text-gray-400">
-              Incorporamos tecnologías emergentes para ayudar a las
-              organizaciones a mejorar procesos, proteger información y
-              desarrollar nuevas capacidades digitales.
+              {t("Incorporamos tecnologías emergentes para ayudar a las organizaciones a mejorar procesos, proteger información y desarrollar nuevas capacidades digitales.")}
             </p>
 
           </div>
@@ -224,16 +219,15 @@ function Servicios() {
               </div>
 
               <h3 className="mt-6 text-2xl font-bold text-white">
-                Inteligencia Artificial
+                {t("Inteligencia Artificial")}
               </h3>
 
               <p className="mt-4 leading-7 text-gray-400">
-                Automatización, asistentes inteligentes, análisis de
-                información e integración de soluciones basadas en IA.
+                {t("Automatización, asistentes inteligentes, análisis de información e integración de soluciones basadas en IA.")}
               </p>
 
               <div className="mt-6 text-sm font-semibold text-blue-400">
-                Ver servicios de IA →
+                {t("Ver servicios de IA")} →
               </div>
 
             </button>
@@ -251,16 +245,15 @@ function Servicios() {
               </div>
 
               <h3 className="mt-6 text-2xl font-bold text-white">
-                Ciberseguridad
+                {t("Ciberseguridad")}
               </h3>
 
               <p className="mt-4 leading-7 text-gray-400">
-                Evaluación de riesgos, protección de información, buenas
-                prácticas y fortalecimiento de la seguridad tecnológica.
+                {t("Evaluación de riesgos, protección de información, buenas prácticas y fortalecimiento de la seguridad tecnológica.")}
               </p>
 
               <div className="mt-6 text-sm font-semibold text-blue-400">
-                Ver servicios de seguridad →
+                {t("Ver servicios de seguridad")} →
               </div>
 
             </button>
@@ -278,16 +271,15 @@ function Servicios() {
               </div>
 
               <h3 className="mt-6 text-2xl font-bold text-white">
-                Industria 4.0
+                {t("Industria 4.0")}
               </h3>
 
               <p className="mt-4 leading-7 text-gray-400">
-                IoT, automatización, analítica de datos, inteligencia
-                artificial y tecnologías para transformar procesos.
+                {t("IoT, automatización, analítica de datos, inteligencia artificial y tecnologías para transformar procesos.")}
               </p>
 
               <div className="mt-6 text-sm font-semibold text-blue-400">
-                Ver servicios Industria 4.0 →
+                {t("Ver servicios Industria 4.0")} →
               </div>
 
             </button>
@@ -312,16 +304,15 @@ function Servicios() {
           <div className="mx-auto mb-12 max-w-3xl text-center">
 
             <span className="text-sm font-bold uppercase tracking-widest text-blue-600">
-              Catálogo de servicios
+              {t("Catálogo de servicios")}
             </span>
 
             <h2 className="mt-3 text-3xl font-extrabold text-gray-900 sm:text-4xl">
-              Encuentra la solución para tu proyecto
+              {t("Encuentra la solución para tu proyecto")}
             </h2>
 
             <p className="mt-5 leading-7 text-gray-600">
-              Selecciona una categoría para consultar nuestros servicios de
-              asesoría, consultoría, desarrollo e innovación.
+              {t("Selecciona una categoría para consultar nuestros servicios de asesoría, consultoría, desarrollo e innovación.")}
             </p>
 
           </div>
@@ -343,7 +334,7 @@ function Servicios() {
                       : "border-gray-200 bg-white text-gray-600 hover:border-blue-300 hover:text-blue-600"
                   }`}
                 >
-                  {cat}
+                  {t(cat)}
                 </button>
               ))}
             </div>
@@ -357,7 +348,7 @@ function Servicios() {
 
           {cargando && (
             <div className="rounded-2xl border border-gray-200 bg-white p-10 text-center text-gray-500">
-              Cargando servicios...
+              {t("Cargando servicios...")}
             </div>
           )}
 
@@ -400,7 +391,7 @@ function Servicios() {
                       </p>
                       <div className="mt-auto border-t border-gray-100 pt-4">
                         <p className="text-xs font-semibold uppercase tracking-wide text-gray-400">
-                          Inversión orientativa (IVA incl.)
+                          {t("Inversión orientativa (IVA incl.)")}
                         </p>
                         <p className="mt-1 text-lg font-extrabold text-blue-600">
                           {formatearMoneda(ivaMin.precioTotal)} - {formatearMoneda(ivaMax.precioTotal)}
@@ -411,7 +402,7 @@ function Servicios() {
                           onClick={() => setServicioSeleccionado(servicio)}
                           className="mt-4 flex w-full items-center justify-center rounded-xl bg-gray-950 px-4 py-3 text-sm font-bold text-white transition duration-300 hover:bg-blue-600"
                         >
-                          Ver detalles
+                          {t("Ver detalles")}
                         </button>
                       </div>
                     </div>
@@ -425,8 +416,8 @@ function Servicios() {
             <div className="rounded-2xl border border-gray-200 bg-white p-10 text-center">
               <p className="text-gray-500">
                 {servicios.length === 0
-                  ? "Aún no hay servicios publicados. Vuelve pronto."
-                  : "No encontramos servicios en esta categoría."}
+                  ? t("Aún no hay servicios publicados. Vuelve pronto.")
+                  : t("No encontramos servicios en esta categoría.")}
               </p>
             </div>
           )}
@@ -456,29 +447,26 @@ function Servicios() {
             <div>
 
               <span className="text-sm font-bold uppercase tracking-widest text-blue-400">
-                Servicios personalizados
+                {t("Servicios personalizados")}
               </span>
 
               <h2 className="mt-3 text-3xl font-extrabold text-white sm:text-4xl">
-                ¿No encuentras exactamente lo que necesitas?
+                {t("¿No encuentras exactamente lo que necesitas?")}
               </h2>
 
               <p className="mt-6 leading-8 text-gray-400">
-                No todos los proyectos pueden clasificarse dentro de un
-                servicio estándar. En JHM Tech Solutions podemos diseñar una
-                propuesta personalizada de acuerdo con los objetivos,
-                presupuesto y características de tu organización.
+                {t("No todos los proyectos pueden clasificarse dentro de un servicio estándar. En JHM Tech Solutions podemos diseñar una propuesta personalizada de acuerdo con los objetivos, presupuesto y características de tu organización.")}
               </p>
 
               <div className="mt-7 space-y-4">
 
                 {[
-                  "Análisis de requerimientos",
-                  "Definición del alcance",
-                  "Estimación de tiempos",
-                  "Estimación de recursos",
-                  "Propuesta económica",
-                  "Plan de trabajo",
+                  t("Análisis de requerimientos"),
+                  t("Definición del alcance"),
+                  t("Estimación de tiempos"),
+                  t("Estimación de recursos"),
+                  t("Propuesta económica"),
+                  t("Plan de trabajo"),
                 ].map((item) => (
 
                   <div
@@ -517,7 +505,7 @@ function Servicios() {
                   hover:bg-blue-500
                 "
               >
-                Solicitar propuesta personalizada
+                {t("Solicitar propuesta personalizada")}
               </Link>
 
             </div>

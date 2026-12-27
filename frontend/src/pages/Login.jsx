@@ -5,11 +5,13 @@ import Label from "../components/Label";
 import Boton from "../components/Boton";
 import ModalRegister from "../modales/ModalRegister";
 import { useAuth } from "../context/AuthContext";
+import { useSitePreferences } from "../context/SitePreferencesContext";
 
 const Login = () => {
     const navigate = useNavigate();
     const location = useLocation();
     const { login, rutaPanel } = useAuth();
+    const { t } = useSitePreferences();
     // ESTADO DEL MODAL
     const [isModalOpen, setIsModalOpen] = useState(
         () => new URLSearchParams(location.search).get("registro") === "1"
@@ -55,11 +57,11 @@ const Login = () => {
 
         setError("");
         if (!formData.email.trim()) {
-            setError("Ingresa tu correo electrónico.");
+            setError(t("Ingresa tu correo electrónico."));
             return;
         }
         if (!formData.password.trim()) {
-            setError("Ingresa tu contraseña.");
+            setError(t("Ingresa tu contraseña."));
             return;
         }
         try {
@@ -77,7 +79,7 @@ const Login = () => {
             console.error("Error en el login:", error);
 
             setError(
-                error.message || "No fue posible iniciar sesión."
+                error.message || t("No fue posible iniciar sesión.")
             );
         } finally {
             setLoading(false);
@@ -109,7 +111,7 @@ const Login = () => {
                         />
 
                         <p className="mt-4 text-sm text-gray-400">
-                            Soluciones tecnológicas para tu negocio
+                            {t("Soluciones tecnológicas para tu negocio")}
                         </p>
 
                     </div>
@@ -123,11 +125,11 @@ const Login = () => {
                         <div className="mb-7 text-center">
 
                             <h1 className="text-3xl font-extrabold text-gray-900">
-                                Iniciar Sesión
+                                {t("Iniciar Sesión")}
                             </h1>
 
                             <p className="mt-2 text-sm text-gray-500">
-                                Ingresa a tu cuenta para continuar
+                                {t("Ingresa a tu cuenta para continuar")}
                             </p>
 
                         </div>
@@ -148,7 +150,7 @@ const Login = () => {
 
                             <div>
                                 <Input
-                                    label="Correo electrónico"
+                                    label={t("Correo electrónico")}
                                     type="email"
                                     name="email"
                                     placeholder="correo@ejemplo.com"
@@ -165,14 +167,14 @@ const Login = () => {
                                 <div className="mb-2 flex items-center justify-between">
 
                                     <Label htmlFor="password" required>
-                                        Contraseña
+                                        {t("Contraseña")}
                                     </Label>
 
                                     <Link
                                         to="/recuperar-contrasena"
                                         className="text-sm font-medium text-blue-600 transition hover:text-blue-800 hover:underline"
                                     >
-                                        ¿Olvidaste tu contraseña?
+                                        {t("¿Olvidaste tu contraseña?")}
                                     </Link>
 
                                 </div>
@@ -204,7 +206,7 @@ const Login = () => {
                                 />
 
                                 <Label htmlFor="remember" className="ml-2 mb-0 font-normal">
-                                    Recordar usuario
+                                    {t("Recordar usuario")}
                                 </Label>
 
                             </div>
@@ -215,19 +217,19 @@ const Login = () => {
                                 type="submit"
                                 variant="primary"
                                 disabled={loading}>
-                                {loading ? "Ingresando..." : "Iniciar Sesión"}
+                                {loading ? t("Ingresando...") : t("Iniciar Sesión")}
                             </Boton>
                             {/* REGISTRO */}
                             <div className="border-t border-gray-200 pt-6 text-center">
                                 <p className="text-sm text-gray-600">
-                                    ¿No tienes una cuenta?
+                                    {t("¿No tienes una cuenta?")}
                                 </p>
                                 <button
                                     type="button"
                                     onClick={openModal}
                                     className="mt-2 font-bold text-blue-600 transition hover:text-blue-800 hover:underline"
                                 >
-                                    Regístrate aquí
+                                    {t("Regístrate aquí")}
                                 </button>
                             </div>
                         </form>

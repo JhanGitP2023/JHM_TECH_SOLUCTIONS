@@ -1,6 +1,10 @@
 import React, { useState } from "react";
 import Sidebar from "./Sidebar";
 import ChatbotWidget from "./ChatbotWidget";
+import {
+    SitePreferencesControls,
+    useSitePreferences,
+} from "../context/SitePreferencesContext";
 
 /**
  * Layout compartido por los paneles de administrador, empleado y cliente.
@@ -10,6 +14,7 @@ import ChatbotWidget from "./ChatbotWidget";
 const DashboardLayout = ({ titulo, subtitulo, tabs, tabActiva, onCambiarTab, children, mostrarChatbot = false }) => {
     const [sidebarAbierto, setSidebarAbierto] = useState(false);
     const [sidebarColapsado, setSidebarColapsado] = useState(false);
+    const { t } = useSitePreferences();
 
     return (
         <div className="flex min-h-screen min-w-0 bg-gray-50 text-left">
@@ -30,7 +35,7 @@ const DashboardLayout = ({ titulo, subtitulo, tabs, tabActiva, onCambiarTab, chi
                         type="button"
                         onClick={() => setSidebarAbierto(true)}
                         className="rounded-lg border border-gray-300 p-2 text-gray-600 hover:border-blue-500 hover:text-blue-600"
-                        aria-label="Abrir menú"
+                        aria-label={t("Abrir menú")}
                     >
                         <svg xmlns="http://www.w3.org/2000/svg" className="h-5 w-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={2}>
                             <path strokeLinecap="round" strokeLinejoin="round" d="M4 6h16M4 12h16M4 18h16" />
@@ -40,12 +45,16 @@ const DashboardLayout = ({ titulo, subtitulo, tabs, tabActiva, onCambiarTab, chi
                         <h1 className="break-words text-base font-extrabold text-gray-900">{titulo}</h1>
                         {subtitulo && <p className="break-words text-xs text-gray-500">{subtitulo}</p>}
                     </div>
+                    <SitePreferencesControls compact />
                 </header>
 
                 {/* ENCABEZADO DESKTOP */}
-                <div className="hidden min-w-0 border-b border-gray-200 bg-white px-8 py-6 text-left lg:block">
-                    <h1 className="text-2xl font-extrabold text-gray-900">{titulo}</h1>
-                    {subtitulo && <p className="text-sm text-gray-500">{subtitulo}</p>}
+                <div className="hidden min-w-0 items-center justify-between border-b border-gray-200 bg-white px-8 py-6 text-left lg:flex">
+                    <div>
+                        <h1 className="text-2xl font-extrabold text-gray-900">{titulo}</h1>
+                        {subtitulo && <p className="text-sm text-gray-500">{subtitulo}</p>}
+                    </div>
+                    <SitePreferencesControls />
                 </div>
 
                 {/* CONTENIDO */}

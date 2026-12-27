@@ -23,6 +23,7 @@ class ChatbotIdentityTests(unittest.TestCase):
         Base.metadata.create_all(bind=self.engine)
         self.session = sessionmaker(bind=self.engine, expire_on_commit=False)()
         rol = Rol(id_rol=1, nombre="cliente", estado="activo")
+        rol_empleado = Rol(id_rol=2, nombre="empleado", estado="activo")
         self.usuario = Usuario(
             id_usuario=27,
             id_rol=rol.id_rol,
@@ -34,7 +35,18 @@ class ChatbotIdentityTests(unittest.TestCase):
             password=bcrypt.hashpw(b"Correct123!", bcrypt.gensalt()).decode(),
             estado="activo",
         )
-        self.session.add_all([rol, self.usuario])
+        self.empleado = Usuario(
+            id_usuario=28,
+            id_rol=rol_empleado.id_rol,
+            nombres="Carlos",
+            apellidos="Gómez",
+            tipo_documento="CC",
+            numero_documento="108256212458",
+            email="carlos@example.com",
+            password=bcrypt.hashpw(b"Correct123!", bcrypt.gensalt()).decode(),
+            estado="activo",
+        )
+        self.session.add_all([rol, rol_empleado, self.usuario, self.empleado])
         self.session.commit()
 
     def tearDown(self):
@@ -62,6 +74,17 @@ class ChatbotIdentityTests(unittest.TestCase):
         self.assertEqual(payload["sub"], "27")
         self.assertEqual(payload["purpose"], "chatbot")
         self.assertEqual(self.session.query(ChatbotAccessAttempt).count(), 0)
+
+    def test_active_employee_password_is_validated(self):
+        response = self._verificar_cuenta(
+            documento="108256212458",
+            password="Correct123!",
+        )
+
+        self.assertTrue(response.verificado)
+        self.assertEqual(response.usuario.nombres, "Carlos")
+        payload = decode_access_token(response.token)
+        self.assertEqual(payload["sub"], "28")
 
     def test_wrong_password_does_not_return_profile_data(self):
         response = self._verificar_cuenta(password="Incorrect123!")

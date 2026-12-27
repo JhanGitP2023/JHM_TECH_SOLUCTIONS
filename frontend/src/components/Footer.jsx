@@ -1,23 +1,25 @@
 import React from "react";
 import { Link } from "react-router-dom";
+import { useSitePreferences } from "../context/SitePreferencesContext";
 
 function Footer() {
   const year = new Date().getFullYear();
+  const { t } = useSitePreferences();
 
   const servicios = [
-    "Desarrollo de Software",
-    "Diseño Web",
-    "Consultoría TI",
-    "Asesoría Tecnológica",
-    "Transformación Digital",
-    "Ciberseguridad",
+    t("Desarrollo de Software"),
+    t("Diseño Web"),
+    t("Consultoría TI"),
+    t("Asesoría Tecnológica"),
+    t("Transformación Digital"),
+    t("Ciberseguridad"),
   ];
   const enlacesEmpresa = [
-    { nombre: "Inicio", ruta: "/" },
-    { nombre: "¿Quiénes Somos?", ruta: "/quienes-somos" },
-    { nombre: "Servicios", ruta: "/servicios" },
-    { nombre: "Contacto", ruta: "/contacto" },
-    { nombre: "Iniciar Sesión", ruta: "/iniciar-sesion" },
+    { nombre: t("Inicio"), ruta: "/" },
+    { nombre: t("¿Quiénes Somos?"), ruta: "/quienes-somos" },
+    { nombre: t("Servicios"), ruta: "/servicios" },
+    { nombre: t("Contacto"), ruta: "/contacto" },
+    { nombre: t("Iniciar Sesión"), ruta: "/iniciar-sesion" },
   ];
   return (
     <footer className="relative overflow-hidden bg-gray-950 text-gray-300">
@@ -35,14 +37,12 @@ function Footer() {
               <img src="/logoblanco-remo.png" alt="JHM Tech Solutions" className="h-20 w-auto object-contain" />
             </Link>
             <p className="mt-4 max-w-sm text-left text-sm leading-6 text-gray-400">
-              Soluciones tecnológicas para impulsar la transformación digital
-              de tu negocio mediante innovación, desarrollo de software y
-              consultoría especializada.
+              {t("Soluciones tecnológicas para impulsar la transformación digital")}
             </p>
             {/* Redes sociales */}
             <div className="mt-5 text-left">
               <p className="mb-3 text-sm font-semibold text-white">
-                Síguenos en nuestras redes
+                {t("Síguenos en nuestras redes")}
               </p>
               <div className="flex gap-2.5">
                 {/* Facebook */}
@@ -71,7 +71,7 @@ function Footer() {
           {/* Servicios */}
           <div className="text-left">
             <h3 className="relative mb-5 inline-block text-base font-bold text-white">
-              Servicios
+              {t("Servicios")}
               <span className="absolute -bottom-2 left-0 h-0.5 w-7 rounded-full bg-blue-500" />
             </h3>
             <ul className="space-y-2.5 text-sm">
@@ -88,7 +88,7 @@ function Footer() {
           {/* Empresa */}
           <div className="text-left">
             <h3 className="relative mb-5 inline-block text-base font-bold text-white">
-              Empresa
+              {t("Empresa")}
               <span className="absolute -bottom-2 left-0 h-0.5 w-7 rounded-full bg-blue-500" />
             </h3>
             <ul className="space-y-2.5 text-sm">
@@ -103,14 +103,14 @@ function Footer() {
             </ul>
             <div className="mt-5 border-t border-gray-800 pt-4">
               <p className="text-xs leading-5 text-gray-500">
-                Tecnología, innovación y soluciones digitales para empresas.
+                {t("Tecnología, innovación y soluciones digitales para empresas")}
               </p>
             </div>
           </div>
           {/* Contacto */}
           <div className="text-left">
             <h3 className="relative mb-5 inline-block text-base font-bold text-white">
-              Contacto
+              {t("Contacto")}
               <span className="absolute -bottom-2 left-0 h-0.5 w-7 rounded-full bg-blue-500" />
             </h3>
             <div className="space-y-4 text-sm">
@@ -119,7 +119,7 @@ function Footer() {
                   ✉
                 </div>
                 <div className="min-w-0">
-                  <p className="font-semibold text-gray-200">Email</p>
+                  <p className="font-semibold text-gray-200">{t("Correo electrónico")}</p>
                   <a href="mailto:jhanm1728@gmail.com" className="mt-0.5 block break-all text-gray-400 transition hover:text-blue-400">
                     jhanm1728@gmail.com
                   </a>
@@ -130,7 +130,7 @@ function Footer() {
                   ☎
                 </div>
                 <div>
-                  <p className="font-semibold text-gray-200">Teléfono</p>
+                  <p className="font-semibold text-gray-200">{t("Teléfono")}</p>
                   <a href="tel:+573126208295" className="mt-0.5 block text-gray-400 transition hover:text-blue-400">
                     +57 312 620 82 95
                   </a>
@@ -141,9 +141,9 @@ function Footer() {
                   📍
                 </div>
                 <div>
-                  <p className="font-semibold text-gray-200">Ubicación</p>
+                  <p className="font-semibold text-gray-200">{t("Ubicación")}</p>
                   <p className="mt-0.5 text-gray-400">
-                    Medellín, Antioquia, Colombia
+                    {t("Medellín, Antioquia, Colombia")}
                   </p>
                 </div>
               </div>
@@ -159,10 +159,10 @@ function Footer() {
             <span className="font-semibold text-gray-300">
               JHM Tech Solutions
             </span>
-            . Todos los derechos reservados.
+            . {t("Todos los derechos reservados")}.
           </p>
           <p className="text-gray-300 ">
-            Soluciones tecnológicas para tu negocio.
+            {t("Soluciones tecnológicas para tu negocio.")}
           </p>
         </div>
       </div>

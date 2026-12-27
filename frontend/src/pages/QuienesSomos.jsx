@@ -1,32 +1,34 @@
 import React from "react";
 import { Link } from "react-router-dom";
 import heroBackground from "../assets/images/asesoria.png";
+import { useSitePreferences } from "../context/SitePreferencesContext";
 
 function QuienesSomos() {
+  const { t } = useSitePreferences();
   const valores = [
     {
       icon: "💡",
-      title: "Innovación",
+      title: t("Innovación"),
       description:
-        "Buscamos nuevas formas de utilizar la tecnología para resolver problemas y generar oportunidades.",
+        t("Buscamos nuevas formas de utilizar la tecnología para resolver problemas y generar oportunidades."),
     },
     {
       icon: "🎯",
-      title: "Compromiso",
+      title: t("Compromiso"),
       description:
-        "Trabajamos con responsabilidad y dedicación para cumplir los objetivos de cada proyecto.",
+        t("Trabajamos con responsabilidad y dedicación para cumplir los objetivos de cada proyecto."),
     },
     {
       icon: "🤝",
-      title: "Confianza",
+      title: t("Confianza"),
       description:
-        "Construimos relaciones profesionales basadas en transparencia, comunicación y respeto.",
+        t("Construimos relaciones profesionales basadas en transparencia, comunicación y respeto."),
     },
     {
       icon: "⚡",
-      title: "Eficiencia",
+      title: t("Eficiencia"),
       description:
-        "Diseñamos soluciones orientadas a optimizar recursos, procesos y resultados.",
+        t("Diseñamos soluciones orientadas a optimizar recursos, procesos y resultados."),
     },
   ];
 
@@ -108,18 +110,15 @@ function QuienesSomos() {
             </span>
 
             <h1 className="mt-6 text-4xl font-extrabold leading-tight text-white sm:text-5xl lg:text-6xl">
-              Tecnología que
+              {t("Tecnología que")}
               <span className="block text-blue-500">
-                transforma ideas
+                {t("transforma ideas")}
               </span>
-              en soluciones
+              {t("en soluciones")}
             </h1>
 
             <p className="mt-6 max-w-3xl text-lg leading-8 text-gray-400">
-              Somos una empresa orientada a la asesoría, consultoría y
-              desarrollo de soluciones tecnológicas para organizaciones que
-              buscan innovar, optimizar sus procesos y avanzar en su
-              transformación digital.
+              {t("Somos una empresa orientada a la asesoría, consultoría y desarrollo de soluciones tecnológicas para organizaciones que buscan innovar, optimizar sus procesos y avanzar en su transformación digital.")}
             </p>
 
             <div className="mt-8 flex flex-col gap-4 sm:flex-row">
@@ -128,14 +127,14 @@ function QuienesSomos() {
                 to="/contacto"
                 className="rounded-lg bg-blue-600 px-7 py-3.5 text-center font-bold text-white shadow-lg shadow-blue-600/20 transition duration-300 hover:-translate-y-1 hover:bg-blue-500"
               >
-                Hablemos de tu proyecto
+                {t("Hablemos de tu proyecto")}
               </Link>
 
               <a
                 href="#mision"
                 className="rounded-lg border border-gray-700 px-7 py-3.5 text-center font-bold text-gray-200 transition hover:border-blue-500 hover:text-blue-400"
               >
-                Conócenos
+                {t("Conócenos")}
               </a>
 
             </div>
@@ -155,30 +154,24 @@ function QuienesSomos() {
           <div>
 
             <span className="text-sm font-bold uppercase tracking-widest text-blue-600">
-              ¿Quiénes somos?
+              {t("¿Quiénes somos?")}
             </span>
 
             <h2 className="mt-3 text-3xl font-extrabold text-gray-900 sm:text-4xl">
-              Un aliado tecnológico para tu organización
+              {t("Un aliado tecnológico para tu organización")}
             </h2>
 
             <p className="mt-6 leading-8 text-gray-600">
-              En <strong className="text-gray-900">JHM Tech Solutions</strong>
-              creemos que la tecnología debe ser una herramienta para
-              solucionar problemas, mejorar procesos y crear nuevas
-              oportunidades.
+              {t("En")} <strong className="text-gray-900">JHM Tech Solutions</strong>{" "}
+              {t("creemos que la tecnología debe ser una herramienta para solucionar problemas, mejorar procesos y crear nuevas oportunidades.")}
             </p>
 
             <p className="mt-4 leading-8 text-gray-600">
-              Nuestro enfoque combina conocimiento técnico, análisis de
-              necesidades y acompañamiento para desarrollar soluciones
-              alineadas con los objetivos de nuestros clientes.
+              {t("Nuestro enfoque combina conocimiento técnico, análisis de necesidades y acompañamiento para desarrollar soluciones alineadas con los objetivos de nuestros clientes.")}
             </p>
 
             <p className="mt-4 leading-8 text-gray-600">
-              Ofrecemos servicios relacionados con desarrollo de software,
-              diseño web, asesoría tecnológica, consultoría TI,
-              transformación digital y adopción de nuevas tecnologías.
+              {t("Ofrecemos servicios relacionados con desarrollo de software, diseño web, asesoría tecnológica, consultoría TI, transformación digital y adopción de nuevas tecnologías.")}
             </p>
 
           </div>
@@ -196,11 +189,11 @@ function QuienesSomos() {
                   <span className="text-3xl">🚀</span>
 
                   <h3 className="mt-4 font-bold text-white">
-                    Innovación
+                    {t("Innovación")}
                   </h3>
 
                   <p className="mt-2 text-sm leading-6 text-gray-400">
-                    Exploramos nuevas tecnologías para generar valor.
+                    {t("Exploramos nuevas tecnologías para generar valor.")}
                   </p>
                 </div>
 
@@ -208,11 +201,11 @@ function QuienesSomos() {
                   <span className="text-3xl">🎯</span>
 
                   <h3 className="mt-4 font-bold text-white">
-                    Resultados
+                    {t("Resultados")}
                   </h3>
 
                   <p className="mt-2 text-sm leading-6 text-blue-100">
-                    Orientamos nuestras soluciones hacia objetivos concretos.
+                    {t("Orientamos nuestras soluciones hacia objetivos concretos.")}
                   </p>
                 </div>
 
@@ -220,11 +213,11 @@ function QuienesSomos() {
                   <span className="text-3xl">🤝</span>
 
                   <h3 className="mt-4 font-bold text-gray-900">
-                    Cercanía
+                    {t("Cercanía")}
                   </h3>
 
                   <p className="mt-2 text-sm leading-6 text-gray-600">
-                    Acompañamos al cliente durante todo el proceso.
+                    {t("Acompañamos al cliente durante todo el proceso.")}
                   </p>
                 </div>
 
@@ -232,11 +225,11 @@ function QuienesSomos() {
                   <span className="text-3xl">⚙️</span>
 
                   <h3 className="mt-4 font-bold text-gray-900">
-                    Soluciones
+                    {t("Soluciones")}
                   </h3>
 
                   <p className="mt-2 text-sm leading-6 text-gray-600">
-                    Diseñamos alternativas adaptadas a cada necesidad.
+                    {t("Diseñamos alternativas adaptadas a cada necesidad.")}
                   </p>
                 </div>
 
@@ -260,11 +253,11 @@ function QuienesSomos() {
           <div className="mx-auto mb-14 max-w-3xl text-center">
 
             <span className="text-sm font-bold uppercase tracking-widest text-blue-400">
-              Nuestro propósito
+              {t("Nuestro propósito")}
             </span>
 
             <h2 className="mt-3 text-3xl font-extrabold text-white sm:text-4xl">
-              Misión y visión
+              {t("Misión y visión")}
             </h2>
 
           </div>
@@ -279,15 +272,11 @@ function QuienesSomos() {
               </div>
 
               <h3 className="mt-6 text-2xl font-bold text-white">
-                Nuestra Misión
+                {t("Nuestra Misión")}
               </h3>
 
               <p className="mt-5 leading-8 text-gray-400">
-                Brindar asesoría, consultoría y soluciones tecnológicas
-                innovadoras que permitan a nuestros clientes optimizar sus
-                procesos, fortalecer sus capacidades digitales y aprovechar
-                la tecnología como un instrumento para alcanzar sus objetivos
-                empresariales.
+                {t("Brindar asesoría, consultoría y soluciones tecnológicas innovadoras que permitan a nuestros clientes optimizar sus procesos, fortalecer sus capacidades digitales y aprovechar la tecnología como un instrumento para alcanzar sus objetivos empresariales.")}
               </p>
 
             </article>
@@ -300,15 +289,11 @@ function QuienesSomos() {
               </div>
 
               <h3 className="mt-6 text-2xl font-bold text-white">
-                Nuestra Visión
+                {t("Nuestra Visión")}
               </h3>
 
               <p className="mt-5 leading-8 text-gray-300">
-                Consolidarnos como un aliado estratégico en tecnología para
-                empresas y emprendimientos, reconocidos por la calidad de
-                nuestras soluciones, el acompañamiento a nuestros clientes y
-                nuestra capacidad para incorporar innovación y nuevas
-                tecnologías.
+                {t("Consolidarnos como un aliado estratégico en tecnología para empresas y emprendimientos, reconocidos por la calidad de nuestras soluciones, el acompañamiento a nuestros clientes y nuestra capacidad para incorporar innovación y nuevas tecnologías.")}
               </p>
 
             </article>
@@ -327,11 +312,11 @@ function QuienesSomos() {
           <div className="mb-14 text-center">
 
             <span className="text-sm font-bold uppercase tracking-widest text-blue-600">
-              Lo que nos representa
+              {t("Lo que nos representa")}
             </span>
 
             <h2 className="mt-3 text-3xl font-extrabold text-gray-900 sm:text-4xl">
-              Nuestros valores
+              {t("Nuestros valores")}
             </h2>
 
           </div>
@@ -377,16 +362,15 @@ function QuienesSomos() {
           <div className="mx-auto mb-12 max-w-3xl text-center">
 
             <span className="text-sm font-bold uppercase tracking-widest text-blue-600">
-              Nuestro ecosistema
+              {t("Nuestro ecosistema")}
             </span>
 
             <h2 className="mt-3 text-3xl font-extrabold text-gray-900 sm:text-4xl">
-              Aliados tecnológicos
+              {t("Aliados tecnológicos")}
             </h2>
 
             <p className="mx-auto mt-4 max-w-2xl leading-7 text-gray-600">
-              Organizaciones y equipos que hacen parte de nuestro entorno de
-              colaboración e innovación.
+              {t("Organizaciones y equipos que hacen parte de nuestro entorno de colaboración e innovación.")}
             </p>
 
           </div>
@@ -439,16 +423,15 @@ function QuienesSomos() {
           <div className="mx-auto mb-14 max-w-3xl text-center">
 
             <span className="text-sm font-bold uppercase tracking-widest text-blue-400">
-              Experiencias
+              {t("Experiencias")}
             </span>
 
             <h2 className="mt-3 text-3xl font-extrabold text-white sm:text-4xl">
-              Clientes que confían en nuestro trabajo
+              {t("Clientes que confían en nuestro trabajo")}
             </h2>
 
             <p className="mt-5 leading-7 text-gray-400">
-              Cada proyecto representa una oportunidad para crear relaciones
-              basadas en confianza, comunicación y resultados.
+              {t("Cada proyecto representa una oportunidad para crear relaciones basadas en confianza, comunicación y resultados.")}
             </p>
 
           </div>
@@ -462,7 +445,7 @@ function QuienesSomos() {
               </p>
 
               <p className="mt-2 text-sm text-gray-400">
-                Proyectos y soluciones
+                {t("Proyectos y soluciones")}
               </p>
             </div>
 
@@ -472,7 +455,7 @@ function QuienesSomos() {
               </p>
 
               <p className="mt-2 text-sm text-gray-400">
-                Orientación al cliente
+                {t("Orientación al cliente")}
               </p>
             </div>
 
@@ -482,7 +465,7 @@ function QuienesSomos() {
               </p>
 
               <p className="mt-2 text-sm text-gray-400">
-                Compromiso y acompañamiento
+                {t("Compromiso y acompañamiento")}
               </p>
             </div>
 
@@ -537,20 +520,18 @@ function QuienesSomos() {
         <div className="relative mx-auto max-w-4xl text-center">
 
           <h2 className="text-3xl font-extrabold text-white sm:text-4xl">
-            Hagamos crecer tu proyecto
+            {t("Hagamos crecer tu proyecto")}
           </h2>
 
           <p className="mx-auto mt-5 max-w-2xl text-lg leading-8 text-blue-100">
-            Si tienes una idea, un proyecto o una necesidad tecnológica,
-            estamos listos para escucharte y ayudarte a encontrar una
-            solución.
+            {t("Si tienes una idea, un proyecto o una necesidad tecnológica, estamos listos para escucharte y ayudarte a encontrar una solución.")}
           </p>
 
           <Link
             to="/contacto"
             className="mt-8 inline-flex rounded-lg bg-white px-8 py-3.5 font-bold text-blue-600 shadow-xl transition duration-300 hover:-translate-y-1 hover:bg-gray-100"
           >
-            Solicitar asesoría
+            {t("Solicitar asesoría")}
           </Link>
 
         </div>
